@@ -1,0 +1,22 @@
+# Arquivos temporários do GAMS
+225*/
+*.lxi
+*.~gm
+
+# Arquivos de bloqueio do Office
+~$*
+
+# R e Python
+.Rhistory
+.RData
+.Rproj.user/
+__pycache__/
+*.pyc
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Saídas de teste locais das figuras
+figuras-novas/
