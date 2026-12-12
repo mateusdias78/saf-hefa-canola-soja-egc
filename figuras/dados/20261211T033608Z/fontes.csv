@@ -1,0 +1,4 @@
+"figura";"tabela_gams";"arquivo";"unidade"
+3;"tab_R8_Vetor.csv";"figura3_cascata-preco-saf.csv";"R$ de 2021 por litro de SAF"
+4;"tab_R3_Var_setor.csv";"figura4_resposta-setorial.csv";"% da produção original ante 2021"
+5;"tab_R5_PIB_litro.csv";"figura5_decomposicao-pib.csv";"R$ de 2021 por litro adicional de SAF"

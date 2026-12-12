@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160mm" height="183.75mm" viewBox="0 -34 640 735" role="img">
+<title>Figura 2. Atividade HEFA, choques de exportação e fechamentos externos</title>
+<rect y="-34" width="640" height="735" fill="white"/>
+<g font-family="Times New Roman, serif">
+<text x="21" y="-9" text-anchor="start" font-size="15" font-weight="bold" fill="#000000">Figura 2. Atividade HEFA, choques de exportação e fechamentos externos</text>
+<text x="23" y="23" text-anchor="start" font-size="13.5" font-weight="normal" fill="#000000">Base de comparação: economia de 2021 com zero litro de SAF (Teste 1).</text>
+<rect x="23" y="43" width="282" height="48" fill="white" stroke="#000000" stroke-width="1.25"/>
+<text x="164.0" y="62.5" text-anchor="middle" font-size="14" font-weight="bold" fill="#000000">Choque de projeto</text>
+<text x="164.0" y="79.5" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#000000">8.209.795 L/ano</text>
+<rect x="335" y="43" width="282" height="48" fill="white" stroke="#000000" stroke-width="1.25"/>
+<text x="476.0" y="62.5" text-anchor="middle" font-size="14" font-weight="bold" fill="#000000">Choque de expansão</text>
+<text x="476.0" y="79.5" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#000000">1,5 bilhão de L/ano</text>
+<rect x="120" y="124" width="400" height="48" fill="white" stroke="#000000" stroke-width="1.25"/>
+<text x="320.0" y="143.5" text-anchor="middle" font-size="14" font-weight="bold" fill="#000000">Meta de exportação fixada por rota</text>
+<text x="320.0" y="160.5" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#000000">Canola e soja recebem a mesma meta em rodadas separadas</text>
+<rect x="120" y="204" width="400" height="65" fill="#E8E8E8" stroke="#000000" stroke-width="1.25"/>
+<text x="320.0" y="223.5" text-anchor="middle" font-size="14" font-weight="bold" fill="#000000">Produção de SAF por HEFA</text>
+<text x="320.0" y="240.5" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#000000">A atividade compra grão, outros insumos, capital e trabalho</text>
+<text x="320.0" y="257.5" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#000000">O modelo calcula o preço necessário para cobrir os custos líquidos</text>
+<rect x="23" y="308" width="282" height="65" fill="white" stroke="#000000" stroke-width="1.25"/>
+<text x="164.0" y="327.5" text-anchor="middle" font-size="14" font-weight="bold" fill="#000000">Coprodutos no mercado doméstico</text>
+<text x="164.0" y="344.5" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#000000">Farelo em S8 · Combustíveis em S12</text>
+<text x="164.0" y="361.5" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#000000">Oferta adicional nos compostos</text>
+<rect x="335" y="308" width="282" height="65" fill="white" stroke="#000000" stroke-width="1.25"/>
+<text x="476.0" y="327.5" text-anchor="middle" font-size="14" font-weight="bold" fill="#000000">SAF exportado</text>
+<text x="476.0" y="344.5" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#000000">A quantidade exportada segue a meta</text>
+<text x="476.0" y="361.5" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#000000">A receita entra no balanço de pagamentos</text>
+<text x="23" y="405" text-anchor="start" font-size="15" font-weight="bold" fill="#000000">Fechamentos na expansão</text>
+<rect x="23" y="436" width="282" height="65" fill="white" stroke="#000000" stroke-width="1.25"/>
+<text x="164.0" y="455.5" text-anchor="middle" font-size="14" font-weight="bold" fill="#000000">Câmbio fixo</text>
+<text x="164.0" y="472.5" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#000000">O câmbio fica no nível de 2021</text>
+<text x="164.0" y="489.5" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#000000">A poupança externa se ajusta</text>
+<rect x="335" y="436" width="282" height="65" fill="white" stroke="#000000" stroke-width="1.25"/>
+<text x="476.0" y="455.5" text-anchor="middle" font-size="14" font-weight="bold" fill="#000000">Poupança externa fixa</text>
+<text x="476.0" y="472.5" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#000000">Fixa em moeda externa no nível de 2021</text>
+<text x="476.0" y="489.5" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#000000">O câmbio se ajusta</text>
+<rect x="120" y="550" width="400" height="48" fill="white" stroke="#000000" stroke-width="1.25"/>
+<text x="320.0" y="569.5" text-anchor="middle" font-size="14" font-weight="bold" fill="#000000">Equilíbrio entre poupança e investimento</text>
+<text x="320.0" y="586.5" text-anchor="middle" font-size="13.5" font-weight="normal" fill="#000000">O investimento se ajusta à poupança total nos dois fechamentos</text>
+<polyline points="164,96 164,106 255,106 255,119" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="round"/>
+<polygon points="255,119 258.2,112.0 251.8,112.0" fill="#000000"/>
+<polyline points="476,96 476,106 385,106 385,119" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="round"/>
+<polygon points="385,119 388.2,112.0 381.8,112.0" fill="#000000"/>
+<polyline points="320,177 320,199" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="round"/>
+<polygon points="320,199 323.2,192.0 316.8,192.0" fill="#000000"/>
+<polyline points="258,274 258,289 164,289 164,303" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="round"/>
+<polygon points="164,303 167.2,296.0 160.8,296.0" fill="#000000"/>
+<polyline points="382,274 382,289 476,289 476,303" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="round"/>
+<polygon points="476,303 479.2,296.0 472.8,296.0" fill="#000000"/>
+<polyline points="476,378 476,416 164,416 164,431" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="round"/>
+<polygon points="164,431 167.2,424.0 160.8,424.0" fill="#000000"/>
+<polyline points="476,416 476,431" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="round"/>
+<polygon points="476,431 479.2,424.0 472.8,424.0" fill="#000000"/>
+<polyline points="164,506 164,525 255,525 255,545" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="round"/>
+<polygon points="255,545 258.2,538.0 251.8,538.0" fill="#000000"/>
+<polyline points="476,506 476,525 385,525 385,545" fill="none" stroke="#000000" stroke-width="1.3" stroke-linejoin="round"/>
+<polygon points="385,545 388.2,538.0 381.8,538.0" fill="#000000"/>
+<text x="21" y="630" text-anchor="start" font-size="12" font-weight="normal" fill="#000000">Nota: O projeto usa câmbio fixo. A expansão testa os dois fechamentos. O HEFA compra insumos e vende coprodutos nos</text>
+<text x="21" y="647" text-anchor="start" font-size="12" font-weight="normal" fill="#000000">mercados de bens compostos. S8 é outros alimentos e S12, refino de petróleo e coquerias.</text>
+<text x="21" y="670" text-anchor="start" font-size="11.5" font-weight="normal" fill="#000000">Fonte: elaboração própria.</text>
+</g></svg>

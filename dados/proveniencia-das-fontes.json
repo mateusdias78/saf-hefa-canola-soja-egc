@@ -1,0 +1,87 @@
+{
+  "organizado_em": "2026-12-08",
+  "caminhos_relativos_a": "raiz do repositório",
+  "arquivos": [
+    {
+      "path": "dados/conab/conab_canola-serie-historica_20261028.xls",
+      "source": "https://www.gov.br/conab/pt-br/atuacao/informacoes-agropecuarias/safras/series-historicas/graos/canola/",
+      "bytes": 79360,
+      "sha256": "9e48d6fbd1d0900594e8ef85a3cb4cf4ada08449424d757d14f698427b84802a"
+    },
+    {
+      "path": "dados/conab/conab_canola-producao_20261028.csv",
+      "source": "https://www.gov.br/conab/pt-br/atuacao/informacoes-agropecuarias/safras/series-historicas/graos/canola/",
+      "bytes": 8226,
+      "sha256": "6365912cf46e7d46ebd996f72e2d6ebea59d44910c182f1e406c64e6b7bfd276"
+    },
+    {
+      "path": "dados/conab/conab_canola-area_20261028.csv",
+      "source": "https://www.gov.br/conab/pt-br/atuacao/informacoes-agropecuarias/safras/series-historicas/graos/canola/",
+      "bytes": 8258,
+      "sha256": "31dae17327206982aae15223114891057c9bcc2066ca21d2cf7197364a092990"
+    },
+    {
+      "path": "dados/conab/conab_canola-produtividade_20261028.csv",
+      "source": "https://www.gov.br/conab/pt-br/atuacao/informacoes-agropecuarias/safras/series-historicas/graos/canola/",
+      "bytes": 8214,
+      "sha256": "52163b8112752e954fe7008b8822ee93c0529b02a2f1b3e1e1dfc99638ee5af9"
+    },
+    {
+      "path": "dados/precos-2021/ibge_pia-produto-2021.xlsx",
+      "source": "https://ftp.ibge.gov.br/Industrias_Extrativas_e_de_Transformacao/Pesquisa_Industrial_Anual/Produto/Produto2021/tabelas_xls/tabelas_PIAProd_2021_20231030.xlsx",
+      "bytes": 410022,
+      "sha256": "cd74975a7c1c6b7e0bc688b623749649de979e6432d39397ef904eb2ea84f90b"
+    },
+    {
+      "path": "dados/precos-2021/bcb_2021_ptax-diaria-venda.json",
+      "source": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados?formato=json&dataInicial=01/01/2021&dataFinal=31/12/2021",
+      "bytes": 9790,
+      "sha256": "3504a59d2d830bf90b117369642d352bebbfa3327783ed12826322c7c9a19de0"
+    },
+    {
+      "path": "dados/precos-2021/comissao-europeia_2021_oleaginosas-alemanha.json",
+      "source": "https://api.tech.ec.europa.eu/agrifood/api/oilseeds/prices?memberStateCodes=DE&beginDate=01%2F01%2F2021&endDate=31%2F12%2F2021",
+      "bytes": 190329,
+      "sha256": "0d2398339f16ecd0416a33158bb6f44cacdb08a5f1dff397c3abe1e4a0e64095"
+    },
+    {
+      "path": "dados/balanco-fisico/sicv-brasil_2019_esmagamento-de-canola.html",
+      "source": "https://sicv.acv.ibict.br/datasetdetail/process.xhtml?lang=en&uuid=7db5bdd0-6c1c-4c54-b6fe-2ad2b3016467&version=03.01.065",
+      "bytes": 118691,
+      "sha256": "e0d7010f5ba1c080a7ffe19be8da21ea4c2432d7d2c6c660d8c69d5395c22bbd"
+    },
+    {
+      "path": "dados/comex-stat/comex-stat_2021_export.json",
+      "source": "https://api-comexstat.mdic.gov.br/general?language=pt",
+      "bytes": 20401,
+      "sha256": "a254d84d8707e28fe145bfa7cce4da0e0f21385b9e169034c1d86af498f29381"
+    },
+    {
+      "path": "dados/comex-stat/comex-stat_2021_import.json",
+      "source": "https://api-comexstat.mdic.gov.br/general?language=pt",
+      "bytes": 19334,
+      "sha256": "4be684a90775213cb44ea0941e822447b801a5b7b8ef728782a2cb98c9b74b78"
+    },
+    {
+      "path": "dados/comex-stat/comex-stat_2024_export.json",
+      "source": "https://api-comexstat.mdic.gov.br/general?language=pt",
+      "bytes": 2029,
+      "sha256": "121ae293fc5211ca699309ed634096e9251c33e742d4e2e4a81f052febe22699"
+    },
+    {
+      "path": "dados/comex-stat/comex-stat_2025_export.json",
+      "source": "https://api-comexstat.mdic.gov.br/general?language=pt",
+      "bytes": 3810,
+      "sha256": "da0a491609f9b9ef5e106fe8d21debf7998ab1299bdca2b95a89ae1dcb2af58d"
+    },
+    {
+      "path": "dados/precos-2021/bcb_2019-2021_igp-di-mensal.json",
+      "source": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.190/dados?formato=json&dataInicial=01/01/2019&dataFinal=31/12/2021",
+      "bytes": 1338,
+      "sha256": "f0c53e701aaec784d4a5e1d8d2f7dd3fc9a8e8fc35e145f620ece575a94289c2",
+      "consultado_em": "2026-12-09",
+      "uso": "IGP-DI mensal para reexpressar custos industriais em R$ de 2021"
+    }
+  ],
+  "atualizado_em": "2026-12-09"
+}

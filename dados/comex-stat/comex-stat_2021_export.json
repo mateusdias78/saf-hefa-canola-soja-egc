@@ -1,0 +1,573 @@
+{
+  "consultado_em": "2026-12-08",
+  "url": "https://api-comexstat.mdic.gov.br/general?language=pt",
+  "metodo": "POST",
+  "parametros": {
+    "flow": "export",
+    "monthDetail": true,
+    "period": {
+      "from": "2021-01",
+      "to": "2021-12"
+    },
+    "filters": [
+      {
+        "filter": "ncm",
+        "values": [
+          "23064100",
+          "23064900",
+          "23069090",
+          "23080000",
+          "23099010",
+          "23099090",
+          "27101241",
+          "27101249"
+        ]
+      }
+    ],
+    "details": [
+      "ncm"
+    ],
+    "metrics": [
+      "metricFOB",
+      "metricKG"
+    ]
+  },
+  "resposta": {
+    "data": {
+      "list": [
+        {
+          "coNcm": "27101241",
+          "year": "2021",
+          "monthNumber": "06",
+          "ncm": "Naftas para petroquimica",
+          "metricFOB": "43402041",
+          "metricKG": "75061660"
+        },
+        {
+          "coNcm": "27101241",
+          "year": "2021",
+          "monthNumber": "07",
+          "ncm": "Naftas para petroquimica",
+          "metricFOB": "43180577",
+          "metricKG": "71573993"
+        },
+        {
+          "coNcm": "23099090",
+          "year": "2021",
+          "monthNumber": "08",
+          "ncm": "Outras preparações dos tipos utilizados na alimentação de animais",
+          "metricFOB": "25600009",
+          "metricKG": "22906139"
+        },
+        {
+          "coNcm": "23099090",
+          "year": "2021",
+          "monthNumber": "09",
+          "ncm": "Outras preparações dos tipos utilizados na alimentação de animais",
+          "metricFOB": "24601417",
+          "metricKG": "20316511"
+        },
+        {
+          "coNcm": "23099090",
+          "year": "2021",
+          "monthNumber": "12",
+          "ncm": "Outras preparações dos tipos utilizados na alimentação de animais",
+          "metricFOB": "23861379",
+          "metricKG": "22709070"
+        },
+        {
+          "coNcm": "23099090",
+          "year": "2021",
+          "monthNumber": "07",
+          "ncm": "Outras preparações dos tipos utilizados na alimentação de animais",
+          "metricFOB": "22349501",
+          "metricKG": "19543840"
+        },
+        {
+          "coNcm": "23099090",
+          "year": "2021",
+          "monthNumber": "11",
+          "ncm": "Outras preparações dos tipos utilizados na alimentação de animais",
+          "metricFOB": "21774151",
+          "metricKG": "18003038"
+        },
+        {
+          "coNcm": "23099090",
+          "year": "2021",
+          "monthNumber": "10",
+          "ncm": "Outras preparações dos tipos utilizados na alimentação de animais",
+          "metricFOB": "21678855",
+          "metricKG": "18919863"
+        },
+        {
+          "coNcm": "23099090",
+          "year": "2021",
+          "monthNumber": "03",
+          "ncm": "Outras preparações dos tipos utilizados na alimentação de animais",
+          "metricFOB": "20997159",
+          "metricKG": "21217136"
+        },
+        {
+          "coNcm": "23099090",
+          "year": "2021",
+          "monthNumber": "05",
+          "ncm": "Outras preparações dos tipos utilizados na alimentação de animais",
+          "metricFOB": "19412490",
+          "metricKG": "17892271"
+        },
+        {
+          "coNcm": "23099090",
+          "year": "2021",
+          "monthNumber": "06",
+          "ncm": "Outras preparações dos tipos utilizados na alimentação de animais",
+          "metricFOB": "18745293",
+          "metricKG": "16833254"
+        },
+        {
+          "coNcm": "23099090",
+          "year": "2021",
+          "monthNumber": "02",
+          "ncm": "Outras preparações dos tipos utilizados na alimentação de animais",
+          "metricFOB": "17437392",
+          "metricKG": "18390431"
+        },
+        {
+          "coNcm": "23099090",
+          "year": "2021",
+          "monthNumber": "04",
+          "ncm": "Outras preparações dos tipos utilizados na alimentação de animais",
+          "metricFOB": "17141481",
+          "metricKG": "15535688"
+        },
+        {
+          "coNcm": "23099090",
+          "year": "2021",
+          "monthNumber": "01",
+          "ncm": "Outras preparações dos tipos utilizados na alimentação de animais",
+          "metricFOB": "13909968",
+          "metricKG": "14664266"
+        },
+        {
+          "coNcm": "23080000",
+          "year": "2021",
+          "monthNumber": "12",
+          "ncm": "Matérias vegetais e desperdícios vegetais, resíduos e subprodutos vegetais, mesmo em pellets, dos tipos utilizados na alimentação de animais, não especificados nem compreendidos noutras posições",
+          "metricFOB": "10144671",
+          "metricKG": "11654047"
+        },
+        {
+          "coNcm": "27101241",
+          "year": "2021",
+          "monthNumber": "03",
+          "ncm": "Naftas para petroquimica",
+          "metricFOB": "9851217",
+          "metricKG": "19219500"
+        },
+        {
+          "coNcm": "23099010",
+          "year": "2021",
+          "monthNumber": "08",
+          "ncm": "Preparações destinadas a fornecer ao animal a totalidade dos elementos nutritivos necessários para uma alimentação diária racional e equilibrada (alimentos compostos completos)",
+          "metricFOB": "9632871",
+          "metricKG": "9108059"
+        },
+        {
+          "coNcm": "23080000",
+          "year": "2021",
+          "monthNumber": "01",
+          "ncm": "Matérias vegetais e desperdícios vegetais, resíduos e subprodutos vegetais, mesmo em pellets, dos tipos utilizados na alimentação de animais, não especificados nem compreendidos noutras posições",
+          "metricFOB": "9176337",
+          "metricKG": "29271702"
+        },
+        {
+          "coNcm": "27101241",
+          "year": "2021",
+          "monthNumber": "04",
+          "ncm": "Naftas para petroquimica",
+          "metricFOB": "9090271",
+          "metricKG": "17223286"
+        },
+        {
+          "coNcm": "23080000",
+          "year": "2021",
+          "monthNumber": "09",
+          "ncm": "Matérias vegetais e desperdícios vegetais, resíduos e subprodutos vegetais, mesmo em pellets, dos tipos utilizados na alimentação de animais, não especificados nem compreendidos noutras posições",
+          "metricFOB": "8562526",
+          "metricKG": "9582926"
+        },
+        {
+          "coNcm": "23099010",
+          "year": "2021",
+          "monthNumber": "07",
+          "ncm": "Preparações destinadas a fornecer ao animal a totalidade dos elementos nutritivos necessários para uma alimentação diária racional e equilibrada (alimentos compostos completos)",
+          "metricFOB": "8439381",
+          "metricKG": "7941484"
+        },
+        {
+          "coNcm": "23099010",
+          "year": "2021",
+          "monthNumber": "10",
+          "ncm": "Preparações destinadas a fornecer ao animal a totalidade dos elementos nutritivos necessários para uma alimentação diária racional e equilibrada (alimentos compostos completos)",
+          "metricFOB": "8259277",
+          "metricKG": "7206155"
+        },
+        {
+          "coNcm": "27101241",
+          "year": "2021",
+          "monthNumber": "01",
+          "ncm": "Naftas para petroquimica",
+          "metricFOB": "8115621",
+          "metricKG": "15399241"
+        },
+        {
+          "coNcm": "23099010",
+          "year": "2021",
+          "monthNumber": "06",
+          "ncm": "Preparações destinadas a fornecer ao animal a totalidade dos elementos nutritivos necessários para uma alimentação diária racional e equilibrada (alimentos compostos completos)",
+          "metricFOB": "8098707",
+          "metricKG": "7986998"
+        },
+        {
+          "coNcm": "23099010",
+          "year": "2021",
+          "monthNumber": "11",
+          "ncm": "Preparações destinadas a fornecer ao animal a totalidade dos elementos nutritivos necessários para uma alimentação diária racional e equilibrada (alimentos compostos completos)",
+          "metricFOB": "7898020",
+          "metricKG": "7189182"
+        },
+        {
+          "coNcm": "23099010",
+          "year": "2021",
+          "monthNumber": "12",
+          "ncm": "Preparações destinadas a fornecer ao animal a totalidade dos elementos nutritivos necessários para uma alimentação diária racional e equilibrada (alimentos compostos completos)",
+          "metricFOB": "7505607",
+          "metricKG": "6487378"
+        },
+        {
+          "coNcm": "23080000",
+          "year": "2021",
+          "monthNumber": "02",
+          "ncm": "Matérias vegetais e desperdícios vegetais, resíduos e subprodutos vegetais, mesmo em pellets, dos tipos utilizados na alimentação de animais, não especificados nem compreendidos noutras posições",
+          "metricFOB": "7235017",
+          "metricKG": "9280319"
+        },
+        {
+          "coNcm": "23099010",
+          "year": "2021",
+          "monthNumber": "05",
+          "ncm": "Preparações destinadas a fornecer ao animal a totalidade dos elementos nutritivos necessários para uma alimentação diária racional e equilibrada (alimentos compostos completos)",
+          "metricFOB": "7196397",
+          "metricKG": "6606486"
+        },
+        {
+          "coNcm": "23099010",
+          "year": "2021",
+          "monthNumber": "04",
+          "ncm": "Preparações destinadas a fornecer ao animal a totalidade dos elementos nutritivos necessários para uma alimentação diária racional e equilibrada (alimentos compostos completos)",
+          "metricFOB": "7057835",
+          "metricKG": "6055634"
+        },
+        {
+          "coNcm": "23099010",
+          "year": "2021",
+          "monthNumber": "09",
+          "ncm": "Preparações destinadas a fornecer ao animal a totalidade dos elementos nutritivos necessários para uma alimentação diária racional e equilibrada (alimentos compostos completos)",
+          "metricFOB": "6655902",
+          "metricKG": "5715771"
+        },
+        {
+          "coNcm": "23080000",
+          "year": "2021",
+          "monthNumber": "10",
+          "ncm": "Matérias vegetais e desperdícios vegetais, resíduos e subprodutos vegetais, mesmo em pellets, dos tipos utilizados na alimentação de animais, não especificados nem compreendidos noutras posições",
+          "metricFOB": "6616841",
+          "metricKG": "15375613"
+        },
+        {
+          "coNcm": "23080000",
+          "year": "2021",
+          "monthNumber": "08",
+          "ncm": "Matérias vegetais e desperdícios vegetais, resíduos e subprodutos vegetais, mesmo em pellets, dos tipos utilizados na alimentação de animais, não especificados nem compreendidos noutras posições",
+          "metricFOB": "5861280",
+          "metricKG": "6892392"
+        },
+        {
+          "coNcm": "23080000",
+          "year": "2021",
+          "monthNumber": "03",
+          "ncm": "Matérias vegetais e desperdícios vegetais, resíduos e subprodutos vegetais, mesmo em pellets, dos tipos utilizados na alimentação de animais, não especificados nem compreendidos noutras posições",
+          "metricFOB": "5856248",
+          "metricKG": "7755718"
+        },
+        {
+          "coNcm": "27101241",
+          "year": "2021",
+          "monthNumber": "02",
+          "ncm": "Naftas para petroquimica",
+          "metricFOB": "5656605",
+          "metricKG": "12558964"
+        },
+        {
+          "coNcm": "23080000",
+          "year": "2021",
+          "monthNumber": "11",
+          "ncm": "Matérias vegetais e desperdícios vegetais, resíduos e subprodutos vegetais, mesmo em pellets, dos tipos utilizados na alimentação de animais, não especificados nem compreendidos noutras posições",
+          "metricFOB": "5616968",
+          "metricKG": "6935783"
+        },
+        {
+          "coNcm": "23099010",
+          "year": "2021",
+          "monthNumber": "02",
+          "ncm": "Preparações destinadas a fornecer ao animal a totalidade dos elementos nutritivos necessários para uma alimentação diária racional e equilibrada (alimentos compostos completos)",
+          "metricFOB": "5305254",
+          "metricKG": "5669007"
+        },
+        {
+          "coNcm": "23099010",
+          "year": "2021",
+          "monthNumber": "03",
+          "ncm": "Preparações destinadas a fornecer ao animal a totalidade dos elementos nutritivos necessários para uma alimentação diária racional e equilibrada (alimentos compostos completos)",
+          "metricFOB": "5202638",
+          "metricKG": "5617838"
+        },
+        {
+          "coNcm": "23080000",
+          "year": "2021",
+          "monthNumber": "04",
+          "ncm": "Matérias vegetais e desperdícios vegetais, resíduos e subprodutos vegetais, mesmo em pellets, dos tipos utilizados na alimentação de animais, não especificados nem compreendidos noutras posições",
+          "metricFOB": "4798753",
+          "metricKG": "6569054"
+        },
+        {
+          "coNcm": "23080000",
+          "year": "2021",
+          "monthNumber": "05",
+          "ncm": "Matérias vegetais e desperdícios vegetais, resíduos e subprodutos vegetais, mesmo em pellets, dos tipos utilizados na alimentação de animais, não especificados nem compreendidos noutras posições",
+          "metricFOB": "4038904",
+          "metricKG": "5403136"
+        },
+        {
+          "coNcm": "23099010",
+          "year": "2021",
+          "monthNumber": "01",
+          "ncm": "Preparações destinadas a fornecer ao animal a totalidade dos elementos nutritivos necessários para uma alimentação diária racional e equilibrada (alimentos compostos completos)",
+          "metricFOB": "3962211",
+          "metricKG": "4107525"
+        },
+        {
+          "coNcm": "23080000",
+          "year": "2021",
+          "monthNumber": "06",
+          "ncm": "Matérias vegetais e desperdícios vegetais, resíduos e subprodutos vegetais, mesmo em pellets, dos tipos utilizados na alimentação de animais, não especificados nem compreendidos noutras posições",
+          "metricFOB": "2086511",
+          "metricKG": "2794777"
+        },
+        {
+          "coNcm": "23080000",
+          "year": "2021",
+          "monthNumber": "07",
+          "ncm": "Matérias vegetais e desperdícios vegetais, resíduos e subprodutos vegetais, mesmo em pellets, dos tipos utilizados na alimentação de animais, não especificados nem compreendidos noutras posições",
+          "metricFOB": "1760209",
+          "metricKG": "2484642"
+        },
+        {
+          "coNcm": "27101249",
+          "year": "2021",
+          "monthNumber": "03",
+          "ncm": "Outras naftas, exceto para petroquímica",
+          "metricFOB": "33558",
+          "metricKG": "12459"
+        },
+        {
+          "coNcm": "23069090",
+          "year": "2021",
+          "monthNumber": "11",
+          "ncm": "Tortas, resíduos, etc, da extração de outros óleos vegetais",
+          "metricFOB": "32767",
+          "metricKG": "125"
+        },
+        {
+          "coNcm": "27101249",
+          "year": "2021",
+          "monthNumber": "11",
+          "ncm": "Outras naftas, exceto para petroquímica",
+          "metricFOB": "10507",
+          "metricKG": "3238"
+        },
+        {
+          "coNcm": "23069090",
+          "year": "2021",
+          "monthNumber": "05",
+          "ncm": "Tortas, resíduos, etc, da extração de outros óleos vegetais",
+          "metricFOB": "10168",
+          "metricKG": "56016"
+        },
+        {
+          "coNcm": "23069090",
+          "year": "2021",
+          "monthNumber": "04",
+          "ncm": "Tortas, resíduos, etc, da extração de outros óleos vegetais",
+          "metricFOB": "10054",
+          "metricKG": "56000"
+        },
+        {
+          "coNcm": "27101249",
+          "year": "2021",
+          "monthNumber": "06",
+          "ncm": "Outras naftas, exceto para petroquímica",
+          "metricFOB": "8751",
+          "metricKG": "1394"
+        },
+        {
+          "coNcm": "27101249",
+          "year": "2021",
+          "monthNumber": "01",
+          "ncm": "Outras naftas, exceto para petroquímica",
+          "metricFOB": "6637",
+          "metricKG": "1435"
+        },
+        {
+          "coNcm": "27101249",
+          "year": "2021",
+          "monthNumber": "05",
+          "ncm": "Outras naftas, exceto para petroquímica",
+          "metricFOB": "6208",
+          "metricKG": "1277"
+        },
+        {
+          "coNcm": "23069090",
+          "year": "2021",
+          "monthNumber": "03",
+          "ncm": "Tortas, resíduos, etc, da extração de outros óleos vegetais",
+          "metricFOB": "4832",
+          "metricKG": "226"
+        },
+        {
+          "coNcm": "27101249",
+          "year": "2021",
+          "monthNumber": "08",
+          "ncm": "Outras naftas, exceto para petroquímica",
+          "metricFOB": "4694",
+          "metricKG": "838"
+        },
+        {
+          "coNcm": "27101249",
+          "year": "2021",
+          "monthNumber": "09",
+          "ncm": "Outras naftas, exceto para petroquímica",
+          "metricFOB": "3374",
+          "metricKG": "476"
+        },
+        {
+          "coNcm": "27101249",
+          "year": "2021",
+          "monthNumber": "07",
+          "ncm": "Outras naftas, exceto para petroquímica",
+          "metricFOB": "3293",
+          "metricKG": "367"
+        },
+        {
+          "coNcm": "23069090",
+          "year": "2021",
+          "monthNumber": "07",
+          "ncm": "Tortas, resíduos, etc, da extração de outros óleos vegetais",
+          "metricFOB": "2807",
+          "metricKG": "146"
+        },
+        {
+          "coNcm": "27101249",
+          "year": "2021",
+          "monthNumber": "12",
+          "ncm": "Outras naftas, exceto para petroquímica",
+          "metricFOB": "2750",
+          "metricKG": "561"
+        },
+        {
+          "coNcm": "27101249",
+          "year": "2021",
+          "monthNumber": "10",
+          "ncm": "Outras naftas, exceto para petroquímica",
+          "metricFOB": "2682",
+          "metricKG": "507"
+        },
+        {
+          "coNcm": "27101249",
+          "year": "2021",
+          "monthNumber": "02",
+          "ncm": "Outras naftas, exceto para petroquímica",
+          "metricFOB": "1334",
+          "metricKG": "406"
+        },
+        {
+          "coNcm": "23069090",
+          "year": "2021",
+          "monthNumber": "02",
+          "ncm": "Tortas, resíduos, etc, da extração de outros óleos vegetais",
+          "metricFOB": "1034",
+          "metricKG": "150"
+        },
+        {
+          "coNcm": "23069090",
+          "year": "2021",
+          "monthNumber": "08",
+          "ncm": "Tortas, resíduos, etc, da extração de outros óleos vegetais",
+          "metricFOB": "864",
+          "metricKG": "54"
+        },
+        {
+          "coNcm": "23069090",
+          "year": "2021",
+          "monthNumber": "06",
+          "ncm": "Tortas, resíduos, etc, da extração de outros óleos vegetais",
+          "metricFOB": "581",
+          "metricKG": "30"
+        },
+        {
+          "coNcm": "23069090",
+          "year": "2021",
+          "monthNumber": "12",
+          "ncm": "Tortas, resíduos, etc, da extração de outros óleos vegetais",
+          "metricFOB": "517",
+          "metricKG": "24"
+        },
+        {
+          "coNcm": "23069090",
+          "year": "2021",
+          "monthNumber": "09",
+          "ncm": "Tortas, resíduos, etc, da extração de outros óleos vegetais",
+          "metricFOB": "393",
+          "metricKG": "51"
+        },
+        {
+          "coNcm": "27101249",
+          "year": "2021",
+          "monthNumber": "04",
+          "ncm": "Outras naftas, exceto para petroquímica",
+          "metricFOB": "283",
+          "metricKG": "67"
+        },
+        {
+          "coNcm": "23069090",
+          "year": "2021",
+          "monthNumber": "10",
+          "ncm": "Tortas, resíduos, etc, da extração de outros óleos vegetais",
+          "metricFOB": "153",
+          "metricKG": "4"
+        },
+        {
+          "coNcm": "23069090",
+          "year": "2021",
+          "monthNumber": "01",
+          "ncm": "Tortas, resíduos, etc, da extração de outros óleos vegetais",
+          "metricFOB": "99",
+          "metricKG": "12"
+        }
+      ]
+    },
+    "success": true,
+    "message": null,
+    "processo_info": null,
+    "language": "pt"
+  }
+}

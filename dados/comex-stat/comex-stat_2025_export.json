@@ -1,0 +1,135 @@
+{
+  "consultado_em": "2026-12-08",
+  "url": "https://api-comexstat.mdic.gov.br/general?language=pt",
+  "metodo": "POST",
+  "parametros": {
+    "flow": "export",
+    "monthDetail": true,
+    "period": {
+      "from": "2025-01",
+      "to": "2025-12"
+    },
+    "filters": [
+      {
+        "filter": "ncm",
+        "values": [
+          "23064100",
+          "23064900"
+        ]
+      }
+    ],
+    "details": [
+      "ncm"
+    ],
+    "metrics": [
+      "metricFOB",
+      "metricKG"
+    ]
+  },
+  "resposta": {
+    "data": {
+      "list": [
+        {
+          "coNcm": "23064100",
+          "year": "2025",
+          "monthNumber": "10",
+          "ncm": "Torta de sementes de nabo silvestre ou de colza, com baixo teor de ácido erúcico",
+          "metricFOB": "524043",
+          "metricKG": "3122890"
+        },
+        {
+          "coNcm": "23064100",
+          "year": "2025",
+          "monthNumber": "09",
+          "ncm": "Torta de sementes de nabo silvestre ou de colza, com baixo teor de ácido erúcico",
+          "metricFOB": "432971",
+          "metricKG": "2534130"
+        },
+        {
+          "coNcm": "23064100",
+          "year": "2025",
+          "monthNumber": "08",
+          "ncm": "Torta de sementes de nabo silvestre ou de colza, com baixo teor de ácido erúcico",
+          "metricFOB": "359263",
+          "metricKG": "2037250"
+        },
+        {
+          "coNcm": "23064100",
+          "year": "2025",
+          "monthNumber": "11",
+          "ncm": "Torta de sementes de nabo silvestre ou de colza, com baixo teor de ácido erúcico",
+          "metricFOB": "327464",
+          "metricKG": "1956940"
+        },
+        {
+          "coNcm": "23064100",
+          "year": "2025",
+          "monthNumber": "12",
+          "ncm": "Torta de sementes de nabo silvestre ou de colza, com baixo teor de ácido erúcico",
+          "metricFOB": "311721",
+          "metricKG": "1893180"
+        },
+        {
+          "coNcm": "23064100",
+          "year": "2025",
+          "monthNumber": "03",
+          "ncm": "Torta de sementes de nabo silvestre ou de colza, com baixo teor de ácido erúcico",
+          "metricFOB": "232107",
+          "metricKG": "937690"
+        },
+        {
+          "coNcm": "23064100",
+          "year": "2025",
+          "monthNumber": "01",
+          "ncm": "Torta de sementes de nabo silvestre ou de colza, com baixo teor de ácido erúcico",
+          "metricFOB": "176892",
+          "metricKG": "739080"
+        },
+        {
+          "coNcm": "23064100",
+          "year": "2025",
+          "monthNumber": "07",
+          "ncm": "Torta de sementes de nabo silvestre ou de colza, com baixo teor de ácido erúcico",
+          "metricFOB": "154638",
+          "metricKG": "889112"
+        },
+        {
+          "coNcm": "23064100",
+          "year": "2025",
+          "monthNumber": "02",
+          "ncm": "Torta de sementes de nabo silvestre ou de colza, com baixo teor de ácido erúcico",
+          "metricFOB": "31827",
+          "metricKG": "192890"
+        },
+        {
+          "coNcm": "23064900",
+          "year": "2025",
+          "monthNumber": "05",
+          "ncm": "Outras tortas de nabo silvestre ou colza",
+          "metricFOB": "5",
+          "metricKG": "1"
+        },
+        {
+          "coNcm": "23064900",
+          "year": "2025",
+          "monthNumber": "11",
+          "ncm": "Outras tortas de nabo silvestre ou colza",
+          "metricFOB": "4",
+          "metricKG": "8"
+        },
+        {
+          "coNcm": "23064900",
+          "year": "2025",
+          "monthNumber": "12",
+          "ncm": "Outras tortas de nabo silvestre ou colza",
+          "metricFOB": "1",
+          "metricKG": "2"
+        }
+      ]
+    },
+    "success": true,
+    "message": null,
+    "processo_info": null,
+    "language": "pt"
+  }
+}

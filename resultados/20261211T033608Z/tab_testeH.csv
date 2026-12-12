@@ -1,0 +1,12 @@
+"tst","Dim2","Val"
+"T1_base","solvestat",1
+"T1_base","modelstat",16
+"T1_base","status",1
+"T2_numerario","solvestat",1
+"T2_numerario","modelstat",16
+"T2_numerario","status",1
+"T2_numerario","desvio",2.59872789953874E-10
+"T3_escala","solvestat",1
+"T3_escala","modelstat",16
+"T3_escala","status",1
+"T3_escala","desvio",2.59873011998479E-10

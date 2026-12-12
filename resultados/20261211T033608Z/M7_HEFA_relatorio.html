@@ -1,0 +1,338 @@
+<html><head><meta charset="utf-8"><title>Relatório M7 com HEFA</title><style>
+body{font-family:Calibri,Arial,sans-serif;font-size:10.5pt;color:#222;}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact;} @page{size:A4;margin:14mm 12mm;}
+h1{font-size:18pt;color:#1F3864;margin-bottom:2px;}
+h2{font-size:13pt;color:#FFFFFF;background:#1F3864;padding:4px 8px;margin-top:18px;} h2.nova{page-break-before:always;}
+h3{font-size:11pt;color:#1F3864;border-bottom:1px solid #8EA9DB;margin:10px 0 4px 0;}
+table{border-collapse:collapse;margin:4px 0 8px 0;font-size:9pt;} tr{page-break-inside:avoid;}
+th{background:#1F3864;color:#FFFFFF;border:1px solid #1F3864;padding:3px 6px;text-align:center;}
+th.sub{background:#D9E2F3;color:#1F3864;border:1px solid #8EA9DB;}
+td{border:1px solid #BFBFBF;padding:2px 6px;text-align:right;font-family:Consolas,monospace;}
+td.txt{text-align:left;font-family:Calibri,Arial,sans-serif;font-weight:bold;background:#F2F2F2;}
+td.txt2{text-align:left;font-family:Calibri,Arial,sans-serif;}
+tr.destaque td.txt, tr.destaque td.txt2{background:#DCE6F4;} tr.total td{font-weight:bold;border-top:2px solid #1F3864;}
+tr.novo td.txt2{background:#FFF3CD;}
+.pos{color:#1B5E20;} .neg{color:#B71C1C;}
+.ok{background:#E8F5E9;color:#1B5E20;font-weight:bold;padding:3px 6px;}
+.erro{background:#FFEBEE;color:#B71C1C;font-weight:bold;padding:3px 6px;}
+ul{margin:2px 0 6px 0;} li{margin-bottom:3px;} .nota{color:#666;font-size:9pt;}
+.inval{background:#FFCDD2;color:#B71C1C;font-weight:bold;} .atenc{background:#FFE0B2;color:#E65100;font-weight:bold;}
+.okc{color:#1B5E20;font-weight:bold;}
+.boxinv{background:#FFEBEE;border-left:6px solid #B71C1C;padding:4px 10px;margin:6px 0;}
+.boxatenc{background:#FFF3E0;border-left:6px solid #E65100;padding:4px 10px;margin:6px 0;}
+.modelo{background:#EEF3FA;border-left:6px solid #1F3864;padding:4px 10px;margin:6px 0;} ol li{margin-bottom:8px;}
+</style></head><body>
+<h1>Relatório de resultados: M7 com atividade HEFA</h1>
+<p class="nota">Exportação de SAF de canola e de soja no modelo de 30 setores da disciplina (base 2021) · PE182-I Equilíbrio Geral, trabalho final · gerado em 11/12/2026 às 00:36:09</p>
+<p class="ok">Diagnóstico OK: 24 cenários resolvidos, todos com solução normal em todos os passos; maior resíduo contábil  1.56E-07; desvio máximo nos testes 1 a 3  2.60E-10.</p>
+<h3>Como ler</h3><ul>
+<li><b>Ordem:</b> vetor por litro → diagnóstico → preço requerido → agregados → PIB → governo → setores → sensibilidades → leitura.</li>
+<li><b>Base:</b> T1_base, o equilíbrio de 2021 com SAF igual a zero, que reproduz o M7 da disciplina.</li>
+<li><b>Var.</b> = 100 × (cenário ÷ base − 1), em &#37;; <b>p.p.</b> = pontos percentuais; <b>Δ</b> = cenário − base.</li>
+<li><b>Unidades:</b> valores em R$ milhões de 2021 (unidade da matriz); R$ bi = bilhões. Por litro = R$ milhões por milhão de litros = R$/L.</li>
+<li><b>Preços</b> relativos ao salário nominal pL (numerário). Câmbio em queda = apreciação do real.</li>
+<li><b>Soja − canola:</b> diferença entre as rotas para o mesmo volume e o mesmo fechamento.</li>
+<li><b>Cores:</b> <span class="pos">verde = aumento</span>; <span class="neg">vermelho = queda</span>. Validação: <span class="okc">✔ ok</span> · <span class="atenc">⚠ atenção</span> · <span class="inval">✖ inválido</span>.</li>
+<li><b>Separador decimal:</b> ponto (saída do GAMS).</li></ul>
+<h3>Modelo usado: M7 da disciplina com atividade HEFA</h3>
+<p class="modelo"><b>M7</b>: 30 setores, base 2021, economia aberta com Armington e CET, governo, poupança e investimento, consumo LES e desemprego com curva de salários. <b>HEFA</b>: atividade nova, nula na base, que transforma grão em SAF exportado, com coeficientes fixos por litro. A meta de litros é o choque, e o preço do SAF resulta do lucro zero. Vetor por litro e contas na planilha Dados_HEFA_20261210.xlsx.</p>
+<table><tr><th>Bloco</th><th>O que o modelo considera</th><th>Onde no código</th><th>O que observar nos resultados</th></tr>
+<tr><td class="txt">Atividade HEFA</td><td class="txt2">Coeficientes fixos por litro (liqH): compra S1, S14, S22, S26 e S29 (+); usa K e L; vende farelo a S8 e diesel, nafta e GLP a S12 (−)</td><td class="txt2">Planilha Dados_HEFA (aba 3.1); ESGOTC, ESGOTK, EQLocup</td><td class="txt2">Compras e vendas por litro (seção 1); meta em hAtivo</td></tr>
+<tr><td class="txt">Preço do SAF</td><td class="txt2">Lucro zero: pSAF = Σ P·liqH + pK·kH + pL·lH, sem tributos</td><td class="txt2">LUCROHEFA</td><td class="txt2">Sobe com P(S1), pK e pL; cai com P(S8) e P(S12)</td></tr>
+<tr><td class="txt">Divisas</td><td class="txt2">SAF exportado ao preço requerido; a receita entra no balanço de pagamentos</td><td class="txt2">EQBoP</td><td class="txt2">Mesmo volume, receita externa diferente entre as rotas</td></tr>
+<tr><td class="txt">Tributos</td><td class="txt2">Atividade nova sem impCI, impK e impL; demais setores com as alíquotas da base</td><td class="txt2">LUCROHEFA; equações de impostos</td><td class="txt2">Fatores que migram para a atividade deixam de pagar tributo</td></tr>
+<tr><td class="txt">Fechamento principal</td><td class="txt2">ER fixo, Sext endógena, pL numerário; Kt, Lt, SG, OutTransf, miH, PWE, PWM e alíquotas fixos</td><td class="txt2">Seções 11 e 12: fechamento escrito em cada bloco</td><td class="txt2">Investimento acompanha a poupança total e cai quando Sext cai</td></tr>
+<tr><td class="txt">Fechamento alternativo</td><td class="txt2">Sext fixa em moeda externa; ER endógeno (troca um por um)</td><td class="txt2">Blocos 12.5 e 12.6</td><td class="txt2">Ajuste pelo câmbio e pelas exportações líquidas dos demais bens</td></tr>
+<tr><td class="txt">Trabalho</td><td class="txt2">Curva de salários: pL/IPC − 1 = phill·(u/u0 − 1)</td><td class="txt2">EQphill, EQLocup</td><td class="txt2">IPC maior → salário real menor → desemprego maior</td></tr>
+<tr><td class="txt">PIB em volume</td><td class="txt2">PIB a preços-base + litros × peso comum do SAF</td><td class="txt2">rodar_hefa.inc (R2 e R5)</td><td class="txt2">O peso comum cancela na comparação entre as rotas</td></tr>
+</table>
+<h2 class="nova">1. Vetor técnico por litro de SAF (preços-base de 2021)</h2>
+<table><tr><th>Item</th><th>Destino no modelo</th><th>Canola</th><th>Soja</th><th>Soja − canola</th></tr>
+<tr><th colspan="5" class="sub">Balanço físico</th></tr>
+<tr><td class="txt">Grão (kg/L)</td><td class="txt2">Compra de S1</td><td>4.546</td><td>7.745</td><td class="pos">+3.198</td></tr>
+<tr><td class="txt">Óleo na conversão (kg/L)</td><td class="txt2">Interno à atividade</td><td>1.510</td><td>1.510</td><td>0</td></tr>
+<tr><td class="txt">Farelo (kg/L)</td><td class="txt2">Venda a S8</td><td>2.728</td><td>6.235</td><td class="pos">+3.507</td></tr>
+<tr><td class="txt">Litros por t de grão</td><td class="txt2"> </td><td>219.954</td><td>129.120</td><td class="neg">-90.834</td></tr>
+<tr><th colspan="5" class="sub">Custos (R$/L)</th></tr>
+<tr><td class="txt">Grão</td><td class="txt2">Compra de S1</td><td>11.4175</td><td>20.9714</td><td class="pos">+9.5539</td></tr>
+<tr><td class="txt">Hidrogênio</td><td class="txt2">Compra de S14</td><td>0.4681</td><td>0.4681</td><td>0</td></tr>
+<tr><td class="txt">Eletricidade e gás</td><td class="txt2">Compra de S22</td><td>0.4604</td><td>0.4604</td><td>0</td></tr>
+<tr><td class="txt">Frete do grão e do óleo</td><td class="txt2">Compra de S26</td><td>0.5696</td><td>0.7454</td><td class="pos">+0.1759</td></tr>
+<tr><td class="txt">Outros custos de operação</td><td class="txt2">Compra de S29</td><td>0.8273</td><td>1.0435</td><td class="pos">+0.2162</td></tr>
+<tr><td class="txt">Serviço do capital</td><td class="txt2">Capital K</td><td>3.3127</td><td>3.7458</td><td class="pos">+0.4331</td></tr>
+<tr><td class="txt">Trabalho</td><td class="txt2">Trabalho L</td><td>0.9094</td><td>1.0282</td><td class="pos">+0.1189</td></tr>
+<tr><td class="txt">Custo bruto</td><td class="txt2"> </td><td>17.9649</td><td>28.4628</td><td class="pos">+10.4979</td></tr>
+<tr><th colspan="5" class="sub">Créditos dos coprodutos (R$/L)</th></tr>
+<tr><td class="txt">Farelo</td><td class="txt2">Venda a S8</td><td>4.5484</td><td>13.8605</td><td class="pos">+9.3121</td></tr>
+<tr><td class="txt">Diesel verde</td><td class="txt2">Venda a S12</td><td>1.3957</td><td>1.3957</td><td>0</td></tr>
+<tr><td class="txt">Nafta</td><td class="txt2">Venda a S12</td><td>0.3180</td><td>0.3180</td><td>0</td></tr>
+<tr><td class="txt">Correntes leves (GLP)</td><td class="txt2">Venda a S12</td><td>0.5342</td><td>0.5342</td><td>0</td></tr>
+<tr><td class="txt">Créditos</td><td class="txt2"> </td><td>6.7963</td><td>16.1084</td><td class="pos">+9.3121</td></tr>
+<tr><th colspan="5" class="sub">Resultado (R$/L)</th></tr>
+<tr><td class="txt">Preço requerido</td><td class="txt2">Exportação</td><td>11.1686</td><td>12.3544</td><td class="pos">+1.1858</td></tr>
+<tr><td class="txt">Memória: esmagamento sem frete</td><td class="txt2">K, L e S29</td><td>1.0919</td><td>1.8600</td><td class="pos">+0.7681</td></tr>
+<tr><td class="txt">Memória: frete do grão</td><td class="txt2">S26</td><td>0.2500</td><td>0.4259</td><td class="pos">+0.1759</td></tr>
+<tr><td class="txt">Memória: conversão e frete do óleo</td><td class="txt2">S14, S22, S26, S29, K e L</td><td>5.2055</td><td>5.2055</td><td>0</td></tr>
+</table>
+<p class="nota">R$/L = R$ milhões de 2021 por milhão de litros. Peso comum do SAF no PIB-volume: R$ 11.7615/L.</p>
+<h3>Contas estáticas a preços-base (sem resolver o modelo)</h3>
+<table><tr><th>Configuração da canola</th><th>Canola (R$/L)</th><th>Soja (R$/L)</th><th>Soja − canola</th></tr>
+<tr><td class="txt2">Central: farelo a 75% do farelo de soja; esmagamento por t de grão</td><td>11.1686</td><td>12.3544</td><td class="pos">+1.1858</td></tr>
+<tr><td class="txt2">Farelo a 60%</td><td>12.0783</td><td>12.3544</td><td class="pos">+0.2761</td></tr>
+<tr><td class="txt2">Esmagamento por t de óleo, farelo a 75%</td><td>11.9367</td><td>12.3544</td><td class="pos">+0.4177</td></tr>
+<tr><td class="txt2">Esmagamento por t de óleo, farelo a 60%</td><td>12.8464</td><td>12.3544</td><td class="neg">-0.4920</td></tr>
+</table>
+<table><tr><th>Limiar do valor do farelo de canola (em &#37; do farelo de soja)</th><th>Valor</th></tr>
+<tr><td class="txt2">Empate do grão líquido do farelo (conta parcial)</td><td>71.01</td></tr>
+<tr><td class="txt2">Empate do preço requerido, esmagamento por t de grão</td><td>55.45</td></tr>
+<tr><td class="txt2">Empate do preço requerido, esmagamento por t de óleo</td><td>68.11</td></tr>
+<tr><td class="txt2">Acréscimo no preço da canola por 1 p.p. a menos no farelo (R$/L)</td><td>0.0606</td></tr>
+<tr><td class="txt2">Acréscimo do esmagamento por t de óleo na canola (R$/L)</td><td>0.7681</td></tr>
+</table>
+<h2>2. Parâmetros do modelo</h2>
+<table><tr><th>Elasticidade</th><th>S1</th><th>S8</th><th>S12</th><th>S14</th><th>Condição</th><th>Validação (30 setores)</th></tr>
+<tr><td class="txt">σ: substituição entre K e L (CES)</td><td>0.80</td><td>0.80</td><td>0.80</td><td>0.80</td><td class="txt2">> 0 e ≠ 1</td><td class="okc">✔ ok</td></tr>
+<tr><td class="txt">σA: Armington (importado e doméstico)</td><td>2.00</td><td>2.00</td><td>2.00</td><td>2.00</td><td class="txt2">> 0 e ≠ 1</td><td class="okc">✔ ok</td></tr>
+<tr><td class="txt">σT: CET (exportação e mercado interno)</td><td>-3.00</td><td>-3.00</td><td>-3.00</td><td>-3.00</td><td class="txt2">< 0</td><td class="okc">✔ ok</td></tr>
+</table>
+<table><tr><th>Parâmetro</th><th>Valor</th><th>Condição</th><th>Validação</th></tr>
+<tr><td class="txt">phill: inclinação da curva de salários</td><td>-1.00</td><td class="txt2">< 0</td><td class="okc">✔ ok</td></tr>
+<tr><td class="txt">tdesemp0: taxa de desemprego na base</td><td>0.132</td><td class="txt2">0 a 1</td><td class="okc">✔ ok</td></tr>
+<tr><td class="txt">mps: propensão a poupar</td><td>0.2666</td><td class="txt2">0 a 1</td><td class="okc">✔ ok</td></tr>
+<tr><td class="txt">Frisch</td><td>-1.94</td><td class="txt2">< −1</td><td class="okc">✔ ok</td></tr>
+</table>
+<table><tr><th>Dado da base usado na leitura</th><th>Valor</th></tr>
+<tr><td class="txt2">Alíquota sobre o trabalho em S1 (&#37;)</td><td>2.68</td></tr>
+<tr><td class="txt2">Alíquota média sobre o trabalho (&#37;)</td><td>21.15</td></tr>
+<tr><td class="txt2">A(S1,S8): agricultura por real produzido em outros alimentos</td><td>0.324</td></tr>
+<tr><td class="txt2">A(S14,S1): químicos por real produzido na agricultura</td><td>0.247</td></tr>
+<tr><td class="txt2">Parcela importada do composto de químicos S14 (&#37;)</td><td>36.7</td></tr>
+<tr><td class="txt2">Parcela exportada da produção agrícola S1 (&#37;)</td><td>35.18</td></tr>
+<tr><td class="txt2">Parcela do composto mineral S4 comprada por S17 (&#37;)</td><td>66.6</td></tr>
+</table>
+<h2>3. Diagnóstico das rodadas</h2>
+<table><tr><th>Cenário</th><th>Descrição</th><th>Fechamento</th><th>Litros (milhões)</th><th>Passos ok</th><th>Solver / modelo</th><th>Maior resíduo</th><th>Validação</th></tr>
+<tr><td class="txt">T1_base</td><td class="txt2">Teste 1: equilíbrio-base com SAF zero</td><td class="txt2">ER fixo, Sext livre</td><td>0.000</td><td>1 de 1</td><td>1 / 16</td><td> 1.63E-09</td><td class="okc">✔ ok</td></tr>
+<tr><td class="txt">T2_numerario</td><td class="txt2">Teste 2: numerário pL e câmbio +10 por cento</td><td class="txt2">ER fixo, Sext livre</td><td>0.000</td><td>1 de 1</td><td>1 / 16</td><td> 6.75E-09</td><td class="okc">✔ ok</td></tr>
+<tr><td class="txt">T3_escala</td><td class="txt2">Teste 3: dotações e fluxos reais exógenos +10 por cento</td><td class="txt2">ER fixo, Sext livre</td><td>0.000</td><td>1 de 1</td><td>1 / 16</td><td> 4.19E-09</td><td class="okc">✔ ok</td></tr>
+<tr><td class="txt">P_canola</td><td class="txt2">Projeto, canola, câmbio fixo</td><td class="txt2">ER fixo, Sext livre</td><td>8.210</td><td>1 de 1</td><td>1 / 16</td><td> 5.94E-09</td><td class="okc">✔ ok</td></tr>
+<tr><td class="txt">P_soja</td><td class="txt2">Projeto, soja, câmbio fixo</td><td class="txt2">ER fixo, Sext livre</td><td>8.210</td><td>1 de 1</td><td>1 / 16</td><td> 4.19E-09</td><td class="okc">✔ ok</td></tr>
+<tr><td class="txt">E_canola</td><td class="txt2">Expansão, canola, câmbio fixo (central)</td><td class="txt2">ER fixo, Sext livre</td><td>1500.000</td><td>4 de 4</td><td>1 / 16</td><td> 1.40E-09</td><td class="okc">✔ ok</td></tr>
+<tr><td class="txt">E_soja</td><td class="txt2">Expansão, soja, câmbio fixo (central)</td><td class="txt2">ER fixo, Sext livre</td><td>1500.000</td><td>4 de 4</td><td>1 / 16</td><td> 8.95E-08</td><td class="okc">✔ ok</td></tr>
+<tr><td class="txt">F_canola</td><td class="txt2">Expansão, canola, poupança externa fixa</td><td class="txt2">Sext fixa, ER livre</td><td>1500.000</td><td>4 de 4</td><td>1 / 16</td><td> 3.26E-09</td><td class="okc">✔ ok</td></tr>
+<tr><td class="txt">F_soja</td><td class="txt2">Expansão, soja, poupança externa fixa</td><td class="txt2">Sext fixa, ER livre</td><td>1500.000</td><td>4 de 4</td><td>1 / 16</td><td> 2.79E-09</td><td class="okc">✔ ok</td></tr>
+<tr><td class="txt">S60_canola</td><td class="txt2">Expansão, canola, farelo a 60 por cento da soja</td><td class="txt2">ER fixo, Sext livre</td><td>1500.000</td><td>4 de 4</td><td>1 / 16</td><td> 5.23E-08</td><td class="okc">✔ ok</td></tr>
+<tr><td class="txt">SE75_canola</td><td class="txt2">Expansão, canola, esmagamento por t de óleo</td><td class="txt2">ER fixo, Sext livre</td><td>1500.000</td><td>4 de 4</td><td>1 / 16</td><td> 1.86E-09</td><td class="okc">✔ ok</td></tr>
+<tr><td class="txt">SE60_canola</td><td class="txt2">Expansão, canola, farelo a 60 por cento e esmagamento por t de óleo</td><td class="txt2">ER fixo, Sext livre</td><td>1500.000</td><td>4 de 4</td><td>1 / 16</td><td> 9.03E-08</td><td class="okc">✔ ok</td></tr>
+<tr><td class="txt">A06_canola</td><td class="txt2">Expansão, canola, sigmaA x 0,6 em S1 e S8</td><td class="txt2">ER fixo, Sext livre</td><td>1500.000</td><td>4 de 4</td><td>1 / 16</td><td> 5.74E-08</td><td class="okc">✔ ok</td></tr>
+<tr><td class="txt">A06_soja</td><td class="txt2">Expansão, soja, sigmaA x 0,6 em S1 e S8</td><td class="txt2">ER fixo, Sext livre</td><td>1500.000</td><td>4 de 4</td><td>1 / 16</td><td> 9.76E-08</td><td class="okc">✔ ok</td></tr>
+<tr><td class="txt">A14_canola</td><td class="txt2">Expansão, canola, sigmaA x 1,4 em S1 e S8</td><td class="txt2">ER fixo, Sext livre</td><td>1500.000</td><td>4 de 4</td><td>1 / 16</td><td> 5.01E-08</td><td class="okc">✔ ok</td></tr>
+<tr><td class="txt">A14_soja</td><td class="txt2">Expansão, soja, sigmaA x 1,4 em S1 e S8</td><td class="txt2">ER fixo, Sext livre</td><td>1500.000</td><td>4 de 4</td><td>1 / 16</td><td> 9.36E-08</td><td class="okc">✔ ok</td></tr>
+<tr><td class="txt">T06_canola</td><td class="txt2">Expansão, canola, sigmaT x 0,6 em S1 e S8</td><td class="txt2">ER fixo, Sext livre</td><td>1500.000</td><td>4 de 4</td><td>1 / 16</td><td> 8.27E-08</td><td class="okc">✔ ok</td></tr>
+<tr><td class="txt">T06_soja</td><td class="txt2">Expansão, soja, sigmaT x 0,6 em S1 e S8</td><td class="txt2">ER fixo, Sext livre</td><td>1500.000</td><td>4 de 4</td><td>1 / 16</td><td> 1.56E-07</td><td class="okc">✔ ok</td></tr>
+<tr><td class="txt">T14_canola</td><td class="txt2">Expansão, canola, sigmaT x 1,4 em S1 e S8</td><td class="txt2">ER fixo, Sext livre</td><td>1500.000</td><td>4 de 4</td><td>1 / 16</td><td> 3.75E-08</td><td class="okc">✔ ok</td></tr>
+<tr><td class="txt">T14_soja</td><td class="txt2">Expansão, soja, sigmaT x 1,4 em S1 e S8</td><td class="txt2">ER fixo, Sext livre</td><td>1500.000</td><td>4 de 4</td><td>1 / 16</td><td> 7.54E-08</td><td class="okc">✔ ok</td></tr>
+<tr><td class="txt">AT06_canola</td><td class="txt2">Expansão, canola, sigmaA e sigmaT x 0,6 em S1 e S8</td><td class="txt2">ER fixo, Sext livre</td><td>1500.000</td><td>4 de 4</td><td>1 / 16</td><td> 8.59E-08</td><td class="okc">✔ ok</td></tr>
+<tr><td class="txt">AT06_soja</td><td class="txt2">Expansão, soja, sigmaA e sigmaT x 0,6 em S1 e S8</td><td class="txt2">ER fixo, Sext livre</td><td>1500.000</td><td>4 de 4</td><td>1 / 16</td><td> 6.64E-09</td><td class="okc">✔ ok</td></tr>
+<tr><td class="txt">AT14_canola</td><td class="txt2">Expansão, canola, sigmaA e sigmaT x 1,4 em S1 e S8</td><td class="txt2">ER fixo, Sext livre</td><td>1500.000</td><td>4 de 4</td><td>1 / 16</td><td> 4.19E-08</td><td class="okc">✔ ok</td></tr>
+<tr><td class="txt">AT14_soja</td><td class="txt2">Expansão, soja, sigmaA e sigmaT x 1,4 em S1 e S8</td><td class="txt2">ER fixo, Sext livre</td><td>1500.000</td><td>4 de 4</td><td>1 / 16</td><td> 1.01E-08</td><td class="okc">✔ ok</td></tr>
+</table>
+<p class="nota">Solver 1 = execução normal; modelo 16 = resolvido (CNS). Resíduo: maior violação entre Walras, mercados de bens e fatores, lucro zero da atividade, balanço de pagamentos, poupança e PIB pela renda, em R$ milhões. Status inválido também para quantidade negativa, preço não positivo, desemprego fora de 0 a 1 ou meta não cumprida.</p>
+<h3>Testes de consistência (seção 11 do código, com SAF zero)</h3>
+<table><tr><th>Teste</th><th>Resultado esperado</th><th>Desvio máximo</th><th>Validação</th></tr>
+<tr><td class="txt">T1_base</td><td class="txt2">Todas as variáveis no nível da base de 2021 (reproduz o Teste 1 do M7)</td><td> 0.00E+00</td><td class="okc">✔ ok</td></tr>
+<tr><td class="txt">T2_numerario</td><td class="txt2">Preços +10&#37;, inclusive o do SAF; quantidades iguais às da base</td><td> 2.60E-10</td><td class="okc">✔ ok</td></tr>
+<tr><td class="txt">T3_escala</td><td class="txt2">Quantidades +10&#37;; preços iguais aos da base</td><td> 2.60E-10</td><td class="okc">✔ ok</td></tr>
+</table><p class="nota">Desvio relativo máximo entre o resultado e o esperado (produção, oferta, comércio, consumo e preços).</p>
+<h2>4. Escalas e exigências físicas</h2>
+<table><tr><th>Escala</th><th>SAF (L/ano)</th><th>Grão de canola (t)</th><th>Grão de soja (t)</th><th>Farelo de canola (t)</th><th>Farelo de soja (t)</th><th>Óleo (t)</th></tr>
+<tr><td class="txt">Por litro (kg/L)</td><td>1</td><td>4.546</td><td>7.745</td><td>2.728</td><td>6.235</td><td>1.510</td></tr>
+<tr><td class="txt">Projeto</td><td>8209795</td><td>37325</td><td>63583</td><td>22395</td><td>51184</td><td>12399</td></tr>
+<tr><td class="txt">Expansão</td><td>1500000000</td><td>6819598</td><td>11617097</td><td>4091759</td><td>9351763</td><td>2265334</td></tr>
+</table>
+<p class="nota">Projeto: um quarto do acréscimo da produção de canola de 2024 para 2025 (Conab). Expansão: 1,5 bilhão de litros (excedente de oferta estimado pela EPE). A expansão com canola exige 19.78 safras brasileiras de canola de 2025.</p>
+<h2>5. Preço requerido do SAF (R$/L)</h2>
+<table><tr><th>Configuração</th><th>Canola, equilíbrio</th><th>Canola, preços-base</th><th>Soja, equilíbrio</th><th>Soja − canola</th></tr>
+<tr><td class="txt2">Projeto, câmbio fixo</td><td>11.1686</td><td>11.1686</td><td>12.3544</td><td class="pos">+1.1858</td></tr>
+<tr><td class="txt2">Expansão, câmbio fixo (central)</td><td>11.1746</td><td>11.1686</td><td>12.3626</td><td class="pos">+1.1879</td></tr>
+<tr><td class="txt2">Expansão, poupança externa fixa</td><td>11.1694</td><td>11.1686</td><td>12.3568</td><td class="pos">+1.1874</td></tr>
+<tr><td class="txt2">Expansão: farelo de canola a 60%</td><td>12.0848</td><td>12.0783</td><td>12.3626</td><td class="pos">+0.2777</td></tr>
+<tr class="novo"><td class="txt2">Expansão: esmagamento por t de óleo, farelo a 75%</td><td>11.9441</td><td>11.9367</td><td>12.3626</td><td class="pos">+0.4184</td></tr>
+<tr><td class="txt2">Expansão: farelo a 60% e esmagamento por t de óleo</td><td>12.8544</td><td>12.8464</td><td>12.3626</td><td class="neg">-0.4919</td></tr>
+<tr><td class="txt2">Expansão: elasticidades de S1 e S8 (mínimo a máximo em seis variantes)</td><td>11.1746 a 11.1746</td><td></td><td>12.3625 a 12.3626</td><td></td></tr>
+</table>
+<p class="nota">Nas sensibilidades, a soja mantém o vetor central (coluna da soja = expansão com câmbio fixo). Linha em amarelo: solução de equilíbrio nova em relação ao artigo v04, que trazia só a conta estática dessa configuração.</p>
+<h2>6. Agregados na expansão de 1,5 bilhão de litros</h2>
+<table><tr><th rowspan="2">Indicador</th><th colspan="3">Câmbio fixo (principal)</th><th colspan="3">Poupança externa fixa</th></tr>
+<tr><th class="sub">Canola</th><th class="sub">Soja</th><th class="sub">Soja − canola</th><th class="sub">Canola</th><th class="sub">Soja</th><th class="sub">Soja − canola</th></tr>
+<tr><td class="txt">Câmbio ER (var. %)</td><td>0</td><td>0</td><td>0</td><td class="neg">-0.219</td><td class="neg">-0.252</td><td class="neg">-0.033</td></tr>
+<tr><td class="txt">Remuneração do capital pK (var. %)</td><td class="pos">+0.078</td><td class="pos">+0.092</td><td class="pos">+0.014</td><td class="neg">-0.054</td><td class="neg">-0.060</td><td class="neg">-0.006</td></tr>
+<tr><td class="txt">IPC (var. %)</td><td class="pos">+0.0417</td><td class="pos">+0.0490</td><td class="pos">+0.0073</td><td class="neg">-0.0256</td><td class="neg">-0.0283</td><td class="neg">-0.0027</td></tr>
+<tr><td class="txt">Salário real pL/IPC (var. %)</td><td class="neg">-0.0417</td><td class="neg">-0.0490</td><td class="neg">-0.0073</td><td class="pos">+0.0256</td><td class="pos">+0.0283</td><td class="pos">+0.0027</td></tr>
+<tr><td class="txt">Investimento em volume, preços-base (var. %)</td><td class="neg">-0.857</td><td class="neg">-0.985</td><td class="neg">-0.128</td><td class="pos">+0.021</td><td class="pos">+0.024</td><td class="pos">+0.003</td></tr>
+<tr><td class="txt">Consumo das famílias, preços-base (var. %)</td><td class="neg">-0.0060</td><td class="neg">-0.0070</td><td class="neg">-0.0010</td><td class="pos">+0.0011</td><td class="pos">+0.0011</td><td class="pos">+0.0000</td></tr>
+<tr><td class="txt">Consumo do governo em volume (var. %)</td><td class="neg">-0.248</td><td class="neg">-0.343</td><td class="neg">-0.095</td><td class="neg">-0.190</td><td class="neg">-0.276</td><td class="neg">-0.086</td></tr>
+<tr><td class="txt">Emprego (var. %)</td><td class="neg">-0.0063</td><td class="neg">-0.0074</td><td class="neg">-0.0011</td><td class="pos">+0.0039</td><td class="pos">+0.0043</td><td class="pos">+0.0004</td></tr>
+<tr><td class="txt">Taxa de desemprego (Δ p.p.)</td><td class="pos">+0.0055</td><td class="pos">+0.0065</td><td class="pos">+0.0010</td><td class="neg">-0.0034</td><td class="neg">-0.0037</td><td class="neg">-0.0004</td></tr>
+<tr><td class="txt">PIB em volume (var. %)</td><td class="neg">-0.0396</td><td class="neg">-0.0775</td><td class="neg">-0.0378</td><td class="neg">-0.0207</td><td class="neg">-0.0557</td><td class="neg">-0.0350</td></tr>
+<tr><td class="txt">PIB nominal (var. %)</td><td class="neg">-0.0132</td><td class="neg">-0.0250</td><td class="neg">-0.0118</td><td class="neg">-0.0576</td><td class="neg">-0.0760</td><td class="neg">-0.0184</td></tr>
+<tr><td class="txt">Exportação de SAF (R$ bi)</td><td class="pos">+16.762</td><td class="pos">+18.544</td><td class="pos">+1.782</td><td class="pos">+16.754</td><td class="pos">+18.535</td><td class="pos">+1.781</td></tr>
+<tr><td class="txt">Saldo comercial nominal (Δ R$ bi)</td><td class="pos">+15.810</td><td class="pos">+18.169</td><td class="pos">+2.359</td><td class="neg">-0.061</td><td class="neg">-0.071</td><td class="neg">-0.009</td></tr>
+<tr><td class="txt">Poupança externa Sext (Δ bi, moeda externa)</td><td class="neg">-15.810</td><td class="neg">-18.169</td><td class="neg">-2.359</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td class="txt">Receita do governo (Δ R$ bi)</td><td class="neg">-3.261</td><td class="neg">-4.697</td><td class="neg">-1.436</td><td class="neg">-3.756</td><td class="neg">-5.262</td><td class="neg">-1.506</td></tr>
+</table>
+<p class="nota">Preços relativos ao salário nominal. Câmbio negativo = apreciação do real.</p>
+<h2>7. Decomposição da variação do PIB em volume (R$/L)</h2>
+<table><tr><th rowspan="2">Componente</th><th colspan="3">Câmbio fixo (principal)</th><th colspan="3">Poupança externa fixa</th></tr>
+<tr><th class="sub">Canola</th><th class="sub">Soja</th><th class="sub">Soja − canola</th><th class="sub">Canola</th><th class="sub">Soja</th><th class="sub">Soja − canola</th></tr>
+<tr><td class="txt">SAF ao peso comum</td><td class="pos">+11.76</td><td class="pos">+11.76</td><td>0</td><td class="pos">+11.76</td><td class="pos">+11.76</td><td>0</td></tr>
+<tr><td class="txt">Investimento</td><td class="neg">-10.55</td><td class="neg">-12.12</td><td class="neg">-1.57</td><td class="pos">+0.25</td><td class="pos">+0.29</td><td class="pos">+0.04</td></tr>
+<tr><td class="txt">Consumo do governo</td><td class="neg">-2.75</td><td class="neg">-3.81</td><td class="neg">-1.06</td><td class="neg">-2.11</td><td class="neg">-3.07</td><td class="neg">-0.96</td></tr>
+<tr><td class="txt">Consumo das famílias</td><td class="neg">-0.22</td><td class="neg">-0.26</td><td class="neg">-0.04</td><td class="pos">+0.04</td><td class="pos">+0.04</td><td class="pos">+0.00</td></tr>
+<tr><td class="txt">Exportações − importações dos 30 bens</td><td class="neg">-0.63</td><td class="neg">-0.25</td><td class="pos">+0.38</td><td class="neg">-11.19</td><td class="neg">-12.39</td><td class="neg">-1.19</td></tr>
+<tr class="total"><td class="txt">PIB em volume</td><td class="neg">-2.395</td><td class="neg">-4.681</td><td class="neg">-2.286</td><td class="neg">-1.250</td><td class="neg">-3.366</td><td class="neg">-2.116</td></tr>
+<tr><td class="txt">Parcelas fora do governo</td><td class="pos">+0.36</td><td class="neg">-0.87</td><td class="neg">-1.23</td><td class="pos">+0.86</td><td class="neg">-0.29</td><td class="neg">-1.15</td></tr>
+</table>
+<p class="nota">R$ milhões de 2021 por milhão de litros. Peso comum do SAF: R$ 11.7615/L, média dos preços requeridos a preços-base. Peso que zeraria a variação do PIB-volume com câmbio fixo e as mesmas quantidades: canola R$ 14.16/L; soja R$ 16.44/L.</p>
+<h2>8. Receita do governo (Δ R$ bilhões)</h2>
+<table><tr><th rowspan="2">Tributo</th><th colspan="3">Câmbio fixo (principal)</th><th colspan="3">Poupança externa fixa</th></tr>
+<tr><th class="sub">Canola</th><th class="sub">Soja</th><th class="sub">Soja − canola</th><th class="sub">Canola</th><th class="sub">Soja</th><th class="sub">Soja − canola</th></tr>
+<tr><td class="txt">Sobre o trabalho</td><td class="neg">-1.524</td><td class="neg">-2.302</td><td class="neg">-0.778</td><td class="neg">-1.368</td><td class="neg">-2.121</td><td class="neg">-0.753</td></tr>
+<tr><td class="txt">Sobre insumos intermediários</td><td class="neg">-1.059</td><td class="neg">-1.605</td><td class="neg">-0.545</td><td class="neg">-1.515</td><td class="neg">-2.127</td><td class="neg">-0.612</td></tr>
+<tr><td class="txt">Sobre o capital</td><td class="neg">-0.190</td><td class="neg">-0.206</td><td class="neg">-0.016</td><td class="neg">-0.528</td><td class="neg">-0.594</td><td class="neg">-0.066</td></tr>
+<tr><td class="txt">Sobre o consumo das famílias</td><td class="pos">+0.188</td><td class="pos">+0.221</td><td class="pos">+0.033</td><td class="neg">-0.152</td><td class="neg">-0.170</td><td class="neg">-0.017</td></tr>
+<tr><td class="txt">Sobre o investimento</td><td class="neg">-0.805</td><td class="neg">-0.925</td><td class="neg">-0.119</td><td class="neg">-0.021</td><td class="neg">-0.023</td><td class="neg">-0.002</td></tr>
+<tr><td class="txt">Sobre importações</td><td class="neg">-0.129</td><td class="neg">-0.185</td><td class="neg">-0.056</td><td class="pos">+0.006</td><td class="neg">-0.029</td><td class="neg">-0.036</td></tr>
+<tr><td class="txt">Imposto de renda</td><td class="pos">+0.259</td><td class="pos">+0.304</td><td class="pos">+0.045</td><td class="neg">-0.178</td><td class="neg">-0.197</td><td class="neg">-0.019</td></tr>
+<tr><td class="txt">Receita total</td><td class="neg">-3.261</td><td class="neg">-4.697</td><td class="neg">-1.436</td><td class="neg">-3.756</td><td class="neg">-5.262</td><td class="neg">-1.506</td></tr>
+</table>
+<h2 class="nova">9. Produção doméstica dos setores originais (Xd, var. &#37;)</h2>
+<table><tr><th rowspan="2">Setor</th><th rowspan="2">Nome</th><th colspan="3">Câmbio fixo (principal)</th><th colspan="3">Poupança externa fixa</th></tr>
+<tr><th class="sub">Canola</th><th class="sub">Soja</th><th class="sub">Soja − canola</th><th class="sub">Canola</th><th class="sub">Soja</th><th class="sub">Soja − canola</th></tr>
+<tr class="destaque"><td class="txt">S1</td><td class="txt2">Agricultura</td><td class="pos">+2.567</td><td class="pos">+4.219</td><td class="pos">+1.653</td><td class="pos">+2.301</td><td class="pos">+3.911</td><td class="pos">+1.610</td></tr>
+<tr><td class="txt">S2</td><td class="txt2">Pecuária</td><td class="neg">-0.212</td><td class="neg">-0.376</td><td class="neg">-0.164</td><td class="neg">-0.255</td><td class="neg">-0.425</td><td class="neg">-0.170</td></tr>
+<tr><td class="txt">S3</td><td class="txt2">Produção florestal, pesca e aquicultura</td><td class="neg">-0.054</td><td class="neg">-0.070</td><td class="neg">-0.016</td><td class="neg">-0.174</td><td class="neg">-0.208</td><td class="neg">-0.034</td></tr>
+<tr class="destaque"><td class="txt">S4</td><td class="txt2">Extração mineral</td><td class="neg">-1.099</td><td class="neg">-1.318</td><td class="neg">-0.220</td><td class="neg">-1.987</td><td class="neg">-2.336</td><td class="neg">-0.349</td></tr>
+<tr class="destaque"><td class="txt">S5</td><td class="txt2">Petróleo e gás</td><td class="neg">-0.799</td><td class="neg">-0.886</td><td class="neg">-0.087</td><td class="neg">-1.092</td><td class="neg">-1.222</td><td class="neg">-0.131</td></tr>
+<tr><td class="txt">S6</td><td class="txt2">Abate e produtos de carne</td><td class="neg">-0.085</td><td class="neg">-0.146</td><td class="neg">-0.060</td><td class="neg">-0.261</td><td class="neg">-0.348</td><td class="neg">-0.087</td></tr>
+<tr class="destaque"><td class="txt">S7</td><td class="txt2">Açúcar</td><td class="neg">-0.506</td><td class="neg">-0.889</td><td class="neg">-0.383</td><td class="neg">-0.910</td><td class="neg">-1.352</td><td class="neg">-0.442</td></tr>
+<tr class="destaque"><td class="txt">S8</td><td class="txt2">Outros produtos alimentares</td><td class="neg">-1.713</td><td class="neg">-5.059</td><td class="neg">-3.346</td><td class="neg">-1.846</td><td class="neg">-5.208</td><td class="neg">-3.362</td></tr>
+<tr><td class="txt">S9</td><td class="txt2">Bebidas</td><td class="neg">-0.069</td><td class="neg">-0.099</td><td class="neg">-0.030</td><td class="neg">-0.102</td><td class="neg">-0.137</td><td class="neg">-0.035</td></tr>
+<tr><td class="txt">S10</td><td class="txt2">Têxtil, vestuário e calçados</td><td class="neg">-0.077</td><td class="neg">-0.092</td><td class="neg">-0.015</td><td class="neg">-0.134</td><td class="neg">-0.157</td><td class="neg">-0.024</td></tr>
+<tr><td class="txt">S11</td><td class="txt2">Madeira, celulose e papel</td><td class="neg">-0.326</td><td class="neg">-0.535</td><td class="neg">-0.209</td><td class="neg">-0.482</td><td class="neg">-0.714</td><td class="neg">-0.232</td></tr>
+<tr class="destaque"><td class="txt">S12</td><td class="txt2">Refino de petróleo e coquerias</td><td class="neg">-0.730</td><td class="neg">-0.763</td><td class="neg">-0.032</td><td class="neg">-0.867</td><td class="neg">-0.920</td><td class="neg">-0.053</td></tr>
+<tr><td class="txt">S13</td><td class="txt2">Biocombustíveis</td><td class="neg">-0.353</td><td class="neg">-0.455</td><td class="neg">-0.103</td><td class="neg">-0.483</td><td class="neg">-0.604</td><td class="neg">-0.122</td></tr>
+<tr class="destaque"><td class="txt">S14</td><td class="txt2">Químicos</td><td class="pos">+0.491</td><td class="pos">+0.808</td><td class="pos">+0.316</td><td class="pos">+0.302</td><td class="pos">+0.588</td><td class="pos">+0.287</td></tr>
+<tr><td class="txt">S15</td><td class="txt2">Borracha e plástico</td><td class="neg">-0.468</td><td class="neg">-0.769</td><td class="neg">-0.301</td><td class="neg">-0.382</td><td class="neg">-0.669</td><td class="neg">-0.287</td></tr>
+<tr><td class="txt">S16</td><td class="txt2">Minerais não metálicos</td><td class="neg">-0.528</td><td class="neg">-0.633</td><td class="neg">-0.105</td><td class="neg">-0.118</td><td class="neg">-0.162</td><td class="neg">-0.044</td></tr>
+<tr class="destaque"><td class="txt">S17</td><td class="txt2">Siderurgia e metalurgia</td><td class="neg">-0.686</td><td class="neg">-0.846</td><td class="neg">-0.160</td><td class="neg">-0.757</td><td class="neg">-0.927</td><td class="neg">-0.170</td></tr>
+<tr><td class="txt">S18</td><td class="txt2">Informática, eletrônicos e elétricos</td><td class="neg">-0.497</td><td class="neg">-0.586</td><td class="neg">-0.089</td><td class="neg">-0.245</td><td class="neg">-0.296</td><td class="neg">-0.051</td></tr>
+<tr class="destaque"><td class="txt">S19</td><td class="txt2">Máquinas e equipamentos mecânicos</td><td class="neg">-0.821</td><td class="neg">-0.955</td><td class="neg">-0.134</td><td class="neg">-0.487</td><td class="neg">-0.571</td><td class="neg">-0.084</td></tr>
+<tr><td class="txt">S20</td><td class="txt2">Automóveis e outros equipamentos de transporte</td><td class="neg">-0.550</td><td class="neg">-0.651</td><td class="neg">-0.102</td><td class="neg">-0.331</td><td class="neg">-0.400</td><td class="neg">-0.069</td></tr>
+<tr><td class="txt">S21</td><td class="txt2">Outras indústrias</td><td class="neg">-0.313</td><td class="neg">-0.392</td><td class="neg">-0.079</td><td class="neg">-0.292</td><td class="neg">-0.368</td><td class="neg">-0.076</td></tr>
+<tr><td class="txt">S22</td><td class="txt2">Energia elétrica, gás e utilidades</td><td class="pos">+0.177</td><td class="pos">+0.151</td><td class="neg">-0.027</td><td class="pos">+0.175</td><td class="pos">+0.148</td><td class="neg">-0.027</td></tr>
+<tr><td class="txt">S23</td><td class="txt2">Água, esgoto e resíduos</td><td class="neg">-0.166</td><td class="neg">-0.233</td><td class="neg">-0.067</td><td class="neg">-0.157</td><td class="neg">-0.223</td><td class="neg">-0.065</td></tr>
+<tr class="destaque"><td class="txt">S24</td><td class="txt2">Construção</td><td class="neg">-0.810</td><td class="neg">-0.936</td><td class="neg">-0.125</td><td class="neg">-0.044</td><td class="neg">-0.055</td><td class="neg">-0.011</td></tr>
+<tr><td class="txt">S25</td><td class="txt2">Comércio</td><td class="neg">-0.201</td><td class="neg">-0.311</td><td class="neg">-0.110</td><td class="neg">-0.138</td><td class="neg">-0.239</td><td class="neg">-0.101</td></tr>
+<tr><td class="txt">S26</td><td class="txt2">Transporte terrestre e aquaviário</td><td class="neg">-0.050</td><td class="neg">-0.195</td><td class="neg">-0.145</td><td class="neg">-0.081</td><td class="neg">-0.230</td><td class="neg">-0.150</td></tr>
+<tr><td class="txt">S27</td><td class="txt2">Transporte aéreo</td><td class="neg">-0.267</td><td class="neg">-0.359</td><td class="neg">-0.093</td><td class="neg">-0.459</td><td class="neg">-0.580</td><td class="neg">-0.121</td></tr>
+<tr><td class="txt">S28</td><td class="txt2">Sistemas e serviços de informação</td><td class="neg">-0.527</td><td class="neg">-0.645</td><td class="neg">-0.119</td><td class="neg">-0.118</td><td class="neg">-0.176</td><td class="neg">-0.058</td></tr>
+<tr><td class="txt">S29</td><td class="txt2">Outros serviços</td><td class="neg">-0.079</td><td class="neg">-0.131</td><td class="neg">-0.052</td><td class="neg">-0.069</td><td class="neg">-0.120</td><td class="neg">-0.051</td></tr>
+<tr><td class="txt">S30</td><td class="txt2">Administração pública</td><td class="neg">-0.251</td><td class="neg">-0.346</td><td class="neg">-0.095</td><td class="neg">-0.186</td><td class="neg">-0.271</td><td class="neg">-0.085</td></tr>
+</table>
+<p class="nota">Linhas destacadas: setores-chave da leitura. Xd mede a produção dos produtores originais; o farelo e os combustíveis da atividade nova entram à parte nos compostos S8 e S12.</p>
+<h3>Setores-chave com câmbio fixo (var. &#37;)</h3>
+<table><tr><th rowspan="2">Setor</th><th colspan="2">Produção Xd</th><th colspan="2">Preço composto P</th><th colspan="2">Exportação E</th><th colspan="2">Importação M</th><th colspan="2">Trabalho L</th><th colspan="2">Capital K</th></tr><tr><th class="sub">Canola</th><th class="sub">Soja</th><th class="sub">Canola</th><th class="sub">Soja</th><th class="sub">Canola</th><th class="sub">Soja</th><th class="sub">Canola</th><th class="sub">Soja</th><th class="sub">Canola</th><th class="sub">Soja</th><th class="sub">Canola</th><th class="sub">Soja</th></tr>
+<tr><td class="txt">S1 Agricultura</td><td class="pos">+2.567</td><td class="pos">+4.219</td><td class="pos">+0.054</td><td class="pos">+0.064</td><td class="pos">+2.453</td><td class="pos">+4.084</td><td class="pos">+2.745</td><td class="pos">+4.432</td><td class="pos">+2.597</td><td class="pos">+4.255</td><td class="pos">+2.533</td><td class="pos">+4.179</td></tr>
+<tr><td class="txt">S4 Extração mineral</td><td class="neg">-1.099</td><td class="neg">-1.318</td><td class="pos">+0.153</td><td class="pos">+0.180</td><td class="neg">-1.286</td><td class="neg">-1.538</td><td class="neg">-0.336</td><td class="neg">-0.424</td><td class="neg">-1.041</td><td class="neg">-1.251</td><td class="neg">-1.103</td><td class="neg">-1.324</td></tr>
+<tr><td class="txt">S5 Petróleo e gás</td><td class="neg">-0.799</td><td class="neg">-0.886</td><td class="pos">+0.086</td><td class="pos">+0.101</td><td class="neg">-0.984</td><td class="neg">-1.103</td><td class="neg">-0.467</td><td class="neg">-0.497</td><td class="neg">-0.743</td><td class="neg">-0.820</td><td class="neg">-0.805</td><td class="neg">-0.893</td></tr>
+<tr><td class="txt">S7 Açúcar</td><td class="neg">-0.506</td><td class="neg">-0.889</td><td class="pos">+0.076</td><td class="pos">+0.090</td><td class="neg">-0.648</td><td class="neg">-1.055</td><td class="neg">-0.263</td><td class="neg">-0.605</td><td class="neg">-0.474</td><td class="neg">-0.852</td><td class="neg">-0.536</td><td class="neg">-0.925</td></tr>
+<tr><td class="txt">S8 Outros produtos alimentares</td><td class="neg">-1.713</td><td class="neg">-5.059</td><td class="pos">+0.051</td><td class="pos">+0.060</td><td class="neg">-1.850</td><td class="neg">-5.215</td><td class="neg">-1.587</td><td class="neg">-4.916</td><td class="neg">-1.683</td><td class="neg">-5.026</td><td class="neg">-1.745</td><td class="neg">-5.095</td></tr>
+<tr><td class="txt">S12 Refino de petróleo e coquerias</td><td class="neg">-0.730</td><td class="neg">-0.763</td><td class="pos">+0.063</td><td class="pos">+0.074</td><td class="neg">-0.931</td><td class="neg">-0.998</td><td class="neg">-0.576</td><td class="neg">-0.582</td><td class="neg">-0.677</td><td class="neg">-0.700</td><td class="neg">-0.739</td><td class="neg">-0.773</td></tr>
+<tr><td class="txt">S14 Químicos</td><td class="pos">+0.491</td><td class="pos">+0.808</td><td class="pos">+0.029</td><td class="pos">+0.034</td><td class="pos">+0.366</td><td class="pos">+0.660</td><td class="pos">+0.593</td><td class="pos">+0.928</td><td class="pos">+0.531</td><td class="pos">+0.855</td><td class="pos">+0.469</td><td class="pos">+0.781</td></tr>
+<tr><td class="txt">S17 Siderurgia e metalurgia</td><td class="neg">-0.686</td><td class="neg">-0.846</td><td class="pos">+0.074</td><td class="pos">+0.087</td><td class="neg">-0.900</td><td class="neg">-1.096</td><td class="neg">-0.441</td><td class="neg">-0.559</td><td class="neg">-0.643</td><td class="neg">-0.795</td><td class="neg">-0.704</td><td class="neg">-0.867</td></tr>
+<tr><td class="txt">S19 Máquinas e equipamentos mecânicos</td><td class="neg">-0.821</td><td class="neg">-0.955</td><td class="pos">+0.032</td><td class="pos">+0.038</td><td class="neg">-0.947</td><td class="neg">-1.103</td><td class="neg">-0.700</td><td class="neg">-0.813</td><td class="neg">-0.795</td><td class="neg">-0.925</td><td class="neg">-0.857</td><td class="neg">-0.997</td></tr>
+<tr><td class="txt">S24 Construção</td><td class="neg">-0.810</td><td class="neg">-0.936</td><td class="pos">+0.038</td><td class="pos">+0.045</td><td class="neg">-0.925</td><td class="neg">-1.070</td><td class="neg">-0.733</td><td class="neg">-0.845</td><td class="neg">-0.792</td><td class="neg">-0.915</td><td class="neg">-0.854</td><td class="neg">-0.987</td></tr>
+</table>
+<h3>Setores-chave com poupança externa fixa (var. &#37;)</h3>
+<table><tr><th rowspan="2">Setor</th><th colspan="2">Produção Xd</th><th colspan="2">Preço composto P</th><th colspan="2">Exportação E</th><th colspan="2">Importação M</th><th colspan="2">Trabalho L</th><th colspan="2">Capital K</th></tr><tr><th class="sub">Canola</th><th class="sub">Soja</th><th class="sub">Canola</th><th class="sub">Soja</th><th class="sub">Canola</th><th class="sub">Soja</th><th class="sub">Canola</th><th class="sub">Soja</th><th class="sub">Canola</th><th class="sub">Soja</th><th class="sub">Canola</th><th class="sub">Soja</th></tr>
+<tr><td class="txt">S1 Agricultura</td><td class="pos">+2.301</td><td class="pos">+3.911</td><td class="pos">+0.038</td><td class="pos">+0.045</td><td class="pos">+1.764</td><td class="pos">+3.281</td><td class="pos">+3.147</td><td class="pos">+4.905</td><td class="pos">+2.280</td><td class="pos">+3.887</td><td class="pos">+2.324</td><td class="pos">+3.937</td></tr>
+<tr><td class="txt">S4 Extração mineral</td><td class="neg">-1.987</td><td class="neg">-2.336</td><td class="pos">+0.222</td><td class="pos">+0.259</td><td class="neg">-2.525</td><td class="neg">-2.958</td><td class="pos">+0.204</td><td class="pos">+0.197</td><td class="neg">-2.027</td><td class="neg">-2.380</td><td class="neg">-1.984</td><td class="neg">-2.333</td></tr>
+<tr><td class="txt">S5 Petróleo e gás</td><td class="neg">-1.092</td><td class="neg">-1.222</td><td class="pos">+0.034</td><td class="pos">+0.042</td><td class="neg">-1.632</td><td class="neg">-1.848</td><td class="neg">-0.116</td><td class="neg">-0.092</td><td class="neg">-1.131</td><td class="neg">-1.266</td><td class="neg">-1.088</td><td class="neg">-1.218</td></tr>
+<tr><td class="txt">S7 Açúcar</td><td class="neg">-0.910</td><td class="neg">-1.352</td><td class="pos">+0.139</td><td class="pos">+0.162</td><td class="neg">-1.576</td><td class="neg">-2.117</td><td class="pos">+0.230</td><td class="neg">-0.040</td><td class="neg">-0.932</td><td class="neg">-1.376</td><td class="neg">-0.889</td><td class="neg">-1.328</td></tr>
+<tr><td class="txt">S8 Outros produtos alimentares</td><td class="neg">-1.846</td><td class="neg">-5.208</td><td class="pos">+0.023</td><td class="pos">+0.027</td><td class="neg">-2.501</td><td class="neg">-5.939</td><td class="neg">-1.244</td><td class="neg">-4.536</td><td class="neg">-1.866</td><td class="neg">-5.230</td><td class="neg">-1.824</td><td class="neg">-5.184</td></tr>
+<tr><td class="txt">S12 Refino de petróleo e coquerias</td><td class="neg">-0.867</td><td class="neg">-0.920</td><td class="neg">-0.015</td><td class="neg">-0.016</td><td class="neg">-1.518</td><td class="neg">-1.674</td><td class="neg">-0.365</td><td class="neg">-0.339</td><td class="neg">-0.904</td><td class="neg">-0.961</td><td class="neg">-0.861</td><td class="neg">-0.913</td></tr>
+<tr><td class="txt">S14 Químicos</td><td class="pos">+0.302</td><td class="pos">+0.588</td><td class="neg">-0.105</td><td class="neg">-0.119</td><td class="neg">-0.198</td><td class="pos">+0.009</td><td class="pos">+0.711</td><td class="pos">+1.063</td><td class="pos">+0.274</td><td class="pos">+0.557</td><td class="pos">+0.317</td><td class="pos">+0.606</td></tr>
+<tr><td class="txt">S17 Siderurgia e metalurgia</td><td class="neg">-0.757</td><td class="neg">-0.927</td><td class="pos">+0.028</td><td class="pos">+0.034</td><td class="neg">-1.471</td><td class="neg">-1.752</td><td class="pos">+0.065</td><td class="pos">+0.024</td><td class="neg">-0.788</td><td class="neg">-0.961</td><td class="neg">-0.744</td><td class="neg">-0.913</td></tr>
+<tr><td class="txt">S19 Máquinas e equipamentos mecânicos</td><td class="neg">-0.487</td><td class="neg">-0.571</td><td class="neg">-0.076</td><td class="neg">-0.086</td><td class="neg">-1.049</td><td class="neg">-1.220</td><td class="pos">+0.056</td><td class="pos">+0.057</td><td class="neg">-0.505</td><td class="neg">-0.591</td><td class="neg">-0.462</td><td class="neg">-0.543</td></tr>
+<tr><td class="txt">S24 Construção</td><td class="neg">-0.044</td><td class="neg">-0.055</td><td class="neg">-0.017</td><td class="neg">-0.019</td><td class="neg">-0.648</td><td class="neg">-0.753</td><td class="pos">+0.367</td><td class="pos">+0.419</td><td class="neg">-0.057</td><td class="neg">-0.069</td><td class="neg">-0.013</td><td class="neg">-0.021</td></tr>
+</table>
+<h2>10. Encadeamentos na expansão</h2>
+<table><tr><th>Indicador</th><th>Câmbio fixo, canola</th><th>Câmbio fixo, soja</th><th>Sext fixa, canola</th><th>Sext fixa, soja</th></tr>
+<tr><td class="txt2">Compra de grão pela atividade (R$ bi, preços-base)</td><td>17.13</td><td>31.46</td><td>17.13</td><td>31.46</td></tr>
+<tr><td class="txt2">Venda de farelo a S8 (R$ bi, preços-base)</td><td>6.82</td><td>20.79</td><td>6.82</td><td>20.79</td></tr>
+<tr><td class="txt2">Venda de combustíveis a S12 (R$ bi, preços-base)</td><td>3.37</td><td>3.37</td><td>3.37</td><td>3.37</td></tr>
+<tr><td class="txt2">Compra de hidrogênio de S14 (R$ milhões)</td><td>702</td><td>702</td><td>702</td><td>702</td></tr>
+<tr><td class="txt2">Capital usado pela atividade (R$ bi)</td><td>4.97</td><td>5.62</td><td>4.97</td><td>5.62</td></tr>
+<tr><td class="txt2">Trabalho usado pela atividade (R$ bi)</td><td>1.36</td><td>1.54</td><td>1.36</td><td>1.54</td></tr>
+<tr><td class="txt2">Capital absorvido pela agricultura S1 (Δ R$ bi)</td><td class="pos">+4.71</td><td class="pos">+7.77</td><td class="pos">+4.32</td><td class="pos">+7.32</td></tr>
+<tr><td class="txt2">Produção original de outros alimentos S8 (Δ R$ bi)</td><td class="neg">-8.80</td><td class="neg">-26.00</td><td class="neg">-9.49</td><td class="neg">-26.76</td></tr>
+<tr><td class="txt2">Demanda de S1 perdida via S8: A(S1,S8) × ΔXd(S8) (R$ bi)</td><td class="neg">-2.85</td><td class="neg">-8.42</td><td class="neg">-3.07</td><td class="neg">-8.67</td></tr>
+<tr><td class="txt2">Demanda de S14 criada via S1: A(S14,S1) × ΔXd(S1) (R$ bi)</td><td class="pos">+4.87</td><td class="pos">+8.01</td><td class="pos">+4.37</td><td class="pos">+7.42</td></tr>
+<tr><td class="txt2">Oferta total de S8 somada ao farelo (var. &#37;)</td><td class="neg">-0.247</td><td class="neg">-0.643</td><td class="neg">-0.281</td><td class="neg">-0.682</td></tr>
+<tr><td class="txt2">Parcela exportada da produção de S1 (&#37;; base 35.18)</td><td>35.15</td><td>35.14</td><td>35.00</td><td>34.97</td></tr>
+<tr><td class="txt2">Massa salarial dos setores originais (Δ R$ bi)</td><td class="neg">-1.59</td><td class="neg">-1.80</td><td class="neg">-1.23</td><td class="neg">-1.39</td></tr>
+<tr><td class="txt2">Tributo sobre o trabalho (Δ R$ bi)</td><td class="neg">-1.52</td><td class="neg">-2.30</td><td class="neg">-1.37</td><td class="neg">-2.12</td></tr>
+<tr><td class="txt2">Emprego total (var. &#37;)</td><td class="neg">-0.0063</td><td class="neg">-0.0074</td><td class="pos">+0.0039</td><td class="pos">+0.0043</td></tr>
+</table>
+<h2>11. Escala: projeto e expansão com câmbio fixo</h2>
+<table><tr><th>Rota</th><th>PIB-volume por litro, projeto (R$/L)</th><th>PIB-volume por litro, expansão (R$/L)</th><th>Diferença (var. &#37;)</th><th>Preço requerido, projeto</th><th>Preço requerido, expansão</th></tr>
+<tr><td class="txt">Canola</td><td class="neg">-2.393</td><td class="neg">-2.395</td><td class="pos">+0.091</td><td>11.1686</td><td>11.1746</td></tr>
+<tr><td class="txt">Soja</td><td class="neg">-4.678</td><td class="neg">-4.681</td><td class="pos">+0.062</td><td>12.3544</td><td>12.3626</td></tr>
+</table>
+<h2 class="nova">12. Sensibilidade às elasticidades de comércio de S1 e S8 (expansão, câmbio fixo)</h2>
+<table><tr><th rowspan="2">Variante</th><th rowspan="2">σA</th><th rowspan="2">σT</th><th colspan="3">Produção de S1 (var. &#37;)</th><th colspan="3">Produção de S8 (var. &#37;)</th><th colspan="3">PIB-volume (R$/L)</th><th colspan="2">Preço requerido (R$/L)</th></tr><tr><th class="sub">Canola</th><th class="sub">Soja</th><th class="sub">S − C</th><th class="sub">Canola</th><th class="sub">Soja</th><th class="sub">S − C</th><th class="sub">Canola</th><th class="sub">Soja</th><th class="sub">S − C</th><th class="sub">Canola</th><th class="sub">Soja</th></tr>
+<tr class="destaque"><td class="txt">Central</td><td>2.00</td><td>-3.00</td><td class="pos">+2.567</td><td class="pos">+4.219</td><td class="pos">+1.653</td><td class="neg">-1.713</td><td class="neg">-5.059</td><td class="neg">-3.346</td><td class="neg">-2.395</td><td class="neg">-4.681</td><td class="neg">-2.286</td><td>11.17462</td><td>12.36256</td></tr>
+<tr><td class="txt">sigmaA x 0,6</td><td>1.20</td><td>-3.00</td><td class="pos">+2.570</td><td class="pos">+4.223</td><td class="pos">+1.653</td><td class="neg">-1.710</td><td class="neg">-5.056</td><td class="neg">-3.346</td><td class="neg">-2.398</td><td class="neg">-4.684</td><td class="neg">-2.286</td><td>11.17463</td><td>12.36256</td></tr>
+<tr><td class="txt">sigmaA x 1,4</td><td>2.80</td><td>-3.00</td><td class="pos">+2.564</td><td class="pos">+4.216</td><td class="pos">+1.652</td><td class="neg">-1.715</td><td class="neg">-5.062</td><td class="neg">-3.347</td><td class="neg">-2.393</td><td class="neg">-4.678</td><td class="neg">-2.285</td><td>11.17462</td><td>12.36256</td></tr>
+<tr><td class="txt">sigmaT x 0,6</td><td>2.00</td><td>-1.80</td><td class="pos">+2.594</td><td class="pos">+4.251</td><td class="pos">+1.658</td><td class="neg">-1.704</td><td class="neg">-5.049</td><td class="neg">-3.345</td><td class="neg">-2.414</td><td class="neg">-4.703</td><td class="neg">-2.289</td><td>11.17464</td><td>12.36258</td></tr>
+<tr><td class="txt">sigmaT x 1,4</td><td>2.00</td><td>-4.20</td><td class="pos">+2.540</td><td class="pos">+4.187</td><td class="pos">+1.648</td><td class="neg">-1.722</td><td class="neg">-5.069</td><td class="neg">-3.348</td><td class="neg">-2.377</td><td class="neg">-4.659</td><td class="neg">-2.282</td><td>11.17461</td><td>12.36254</td></tr>
+<tr><td class="txt">ambas x 0,6</td><td>1.20</td><td>-1.80</td><td class="pos">+2.597</td><td class="pos">+4.255</td><td class="pos">+1.658</td><td class="neg">-1.701</td><td class="neg">-5.046</td><td class="neg">-3.345</td><td class="neg">-2.417</td><td class="neg">-4.706</td><td class="neg">-2.290</td><td>11.17464</td><td>12.36258</td></tr>
+<tr><td class="txt">ambas x 1,4</td><td>2.80</td><td>-4.20</td><td class="pos">+2.537</td><td class="pos">+4.184</td><td class="pos">+1.647</td><td class="neg">-1.724</td><td class="neg">-5.072</td><td class="neg">-3.348</td><td class="neg">-2.375</td><td class="neg">-4.656</td><td class="neg">-2.282</td><td>11.17461</td><td>12.36254</td></tr>
+<tr class="total"><td class="txt">Mínimo nas seis variantes</td><td></td><td></td><td class="pos">+2.537</td><td class="pos">+4.184</td><td class="pos">+1.647</td><td class="neg">-1.724</td><td class="neg">-5.072</td><td class="neg">-3.348</td><td class="neg">-2.417</td><td class="neg">-4.706</td><td class="neg">-2.290</td><td>11.17461</td><td>12.36254</td></tr>
+<tr class="total"><td class="txt">Máximo nas seis variantes</td><td></td><td></td><td class="pos">+2.597</td><td class="pos">+4.255</td><td class="pos">+1.658</td><td class="neg">-1.701</td><td class="neg">-5.046</td><td class="neg">-3.345</td><td class="neg">-2.375</td><td class="neg">-4.656</td><td class="neg">-2.282</td><td>11.17464</td><td>12.36258</td></tr></table>
+<p class="nota">σA e σT de S1 e S8 multiplicadas por 0,6 e 1,4 (−50&#37; levaria σA a 1, valor em que a CES calibrada fica indefinida). A recalibração reproduz a mesma base; S − C = soja menos canola.</p>
+<h2>13. Leitura</h2><ul>
+<li><b>Validade:</b> 24 cenários; todos válidos; maior resíduo contábil  1.56E-07; desvio máximo nos testes 1 a 3  2.60E-10.</li>
+<li><b>Litro de SAF:</b> as duas rotas convertem 1.51 kg de óleo por litro. A canola usa 4.55 kg de grão e entrega 2.73 kg de farelo; a soja, 7.74 e 6.23 kg. A soja exige 1.70 vezes mais grão e entrega 2.29 vezes mais farelo por litro.</li>
+<li><b>Custo do litro (preços-base):</b> R$ 11.1686/L na canola e R$ 12.3544/L na soja (diferença de R$ 1.19/L). O grão líquido do farelo explica R$ 0.24/L dessa diferença; esmagamento e frete do grão, R$ 0.94/L. Conversão do óleo (R$ 5.21/L) e créditos de combustíveis (R$ 2.25/L) são iguais nas duas rotas.</li>
+<li><b>Preço no equilíbrio:</b> na expansão com câmbio fixo, R$ 11.1746/L na canola e R$ 12.3626/L na soja. A distância para os preços-base não passa de R$ 0.0082/L, pois os preços de bens e fatores mudam pouco.</li>
+<li><b>Agricultura e alimentos:</b> com câmbio fixo, a produção de S1 varia +2.57&#37; (canola) e +4.22&#37; (soja), e a de S8, -1.71&#37; e -5.06&#37;. Com poupança externa fixa: S1 +2.30&#37; e +3.91&#37;; S8 -1.85&#37; e -5.21&#37;. → A soja pressiona mais os dois mercados nos dois fechamentos, como antecipa o balanço físico.</li>
+<li><b>Retorno de S8 para S1:</b> a queda da produção original de S8 (R$ -8.80 bi e R$ -26.00 bi) retira da demanda agrícola R$ 2.85 bi e R$ 8.42 bi, ou 17&#37; e 27&#37; das compras de grão da atividade (câmbio fixo).</li>
+<li><b>Investimento e fechamento:</b> com câmbio fixo, o investimento em volume varia -0.857&#37; e -0.985&#37;, porque a receita do SAF reduz a poupança externa e o investimento segue a poupança total. Com poupança externa fixa, varia +0.021&#37; e +0.024&#37;, e o câmbio, -0.219&#37; e -0.252&#37;. → O sinal do investimento depende do fechamento externo.</li>
+<li><b>PIB em volume:</b> -0.040&#37; e -0.077&#37; com câmbio fixo; -0.021&#37; e -0.056&#37; com poupança externa fixa. Por litro, soja − canola = R$ -2.29/L e R$ -2.12/L; o peso comum do SAF cancela nessa diferença.</li>
+<li><b>Governo e emprego:</b> com câmbio fixo, a receita do governo varia R$ -3.26 bi e R$ -4.70 bi; o tributo sobre o trabalho, R$ -1.52 bi e R$ -2.30 bi, porque o trabalho migra para S1 (alíquota de 2.7&#37;, ante média de 21.2&#37;) e para a atividade nova, sem tributo. Emprego total: -0.0063&#37; e -0.0074&#37; com câmbio fixo; +0.0039&#37; e +0.0043&#37; com poupança externa fixa.</li>
+<li><b>Farelo e esmagamento:</b> com farelo de canola a 60&#37;, a canola exige R$ 12.0848/L, ante R$ 12.3626/L da soja. Com esmagamento por t de óleo, R$ 11.9441/L (farelo a 75&#37;) e R$ 12.8544/L (farelo a 60&#37;). → Com as duas hipóteses desfavoráveis à canola, a ordem de preço se inverte. Limiares do farelo (preços-base): 71.01&#37; (parcial), 55.45&#37; (completo, por t de grão) e 68.11&#37; (por t de óleo).</li>
+<li><b>Elasticidades:</b> nas seis variantes, S1 varia de +2.54 a +2.60&#37; (canola) e de +4.18 a +4.25&#37; (soja); S8, de -1.72 a -1.70&#37; e de -5.07 a -5.05&#37;. A diferença soja − canola fica entre +1.647 e +1.658 p.p. em S1 e entre -3.348 e -3.345 p.p. em S8; o preço requerido varia menos de R$ 0.00004/L.</li>
+<li><b>Escala:</b> o PIB-volume por litro passa de R$ -2.393 no projeto para R$ -2.395 na expansão da canola e de R$ -4.678 para R$ -4.681 na soja: o efeito por litro quase não depende da escala.</li>
+</ul>
+<h2>14. Dicionário</h2>
+<table><tr><th>Símbolo</th><th>Significado</th><th>Observação</th></tr>
+<tr><td class="txt">hAtivo(rota)</td><td class="txt2">Litros de SAF exportados no passo (milhões)</td><td class="txt2">Choque do cenário; meta fixa no último passo</td></tr>
+<tr><td class="txt">precoSAF(rota)</td><td class="txt2">Preço requerido do SAF (R$/L)</td><td class="txt2">Lucro zero; definido também para a rota inativa</td></tr>
+<tr><td class="txt">liqH(i,rota)</td><td class="txt2">Compra (+) ou venda (−) do composto i por litro de SAF</td><td class="txt2">Aba 3.1 da planilha Dados_HEFA</td></tr>
+<tr><td class="txt">kH, lH</td><td class="txt2">Capital e trabalho por litro de SAF</td><td class="txt2">Pagos a pK e pL, sem tributo</td></tr>
+<tr><td class="txt">Xd(i)</td><td class="txt2">Produção doméstica dos produtores originais</td><td class="txt2">Não inclui farelo e combustíveis da atividade</td></tr>
+<tr><td class="txt">X(i)</td><td class="txt2">Oferta composta (doméstica e importada)</td><td class="txt2">Mercado: X + oferta da atividade = demandas</td></tr>
+<tr><td class="txt">P(i), Pd(i)</td><td class="txt2">Preço composto e preço ao produtor</td><td class="txt2">Relativos ao salário nominal pL</td></tr>
+<tr><td class="txt">E(i), M(i)</td><td class="txt2">Exportação e importação do bem i</td><td class="txt2">CET e Armington</td></tr>
+<tr><td class="txt">ER, Sext</td><td class="txt2">Câmbio e poupança externa</td><td class="txt2">Um fixo e outro livre, conforme o fechamento</td></tr>
+<tr><td class="txt">pK, pL</td><td class="txt2">Remuneração do capital e do trabalho</td><td class="txt2">pL = numerário</td></tr>
+<tr><td class="txt">IPC</td><td class="txt2">Índice de preços ao consumidor (Laspeyres)</td><td class="txt2">Entra na curva de salários</td></tr>
+<tr><td class="txt">PIB-volume</td><td class="txt2">PIB a preços-base + litros × peso comum do SAF</td><td class="txt2">Peso comum: média dos preços requeridos centrais</td></tr>
+<tr><td class="txt">σ, σA, σT</td><td class="txt2">Elasticidades CES, Armington e CET</td><td class="txt2">Planilha da disciplina</td></tr>
+<tr><td class="txt">Var.</td><td class="txt2">Variação percentual</td><td class="txt2">100 × (cenário ÷ base − 1)</td></tr>
+<tr><td class="txt">Δ, p.p.</td><td class="txt2">Diferença contra a base; pontos percentuais</td><td class="txt2"> </td></tr>
+</table>
+<p class="nota">Código: M7_HEFA_GAMS.gms (seções 0 a 13), rodar_hefa.inc, hefa_resultados.inc, hefa_relatorio.inc e a planilha Dados_HEFA_20261210.xlsx. Tabelas completas em M7_HEFA_resultados.gdx e nos arquivos tab_*.csv.</p>
+</body></html>

@@ -1,0 +1,79 @@
+{
+  "consultado_em": "2026-12-08",
+  "url": "https://api-comexstat.mdic.gov.br/general?language=pt",
+  "metodo": "POST",
+  "parametros": {
+    "flow": "export",
+    "monthDetail": true,
+    "period": {
+      "from": "2024-01",
+      "to": "2024-12"
+    },
+    "filters": [
+      {
+        "filter": "ncm",
+        "values": [
+          "23064100",
+          "23064900"
+        ]
+      }
+    ],
+    "details": [
+      "ncm"
+    ],
+    "metrics": [
+      "metricFOB",
+      "metricKG"
+    ]
+  },
+  "resposta": {
+    "data": {
+      "list": [
+        {
+          "coNcm": "23064100",
+          "year": "2024",
+          "monthNumber": "11",
+          "ncm": "Torta de sementes de nabo silvestre ou de colza, com baixo teor de ácido erúcico",
+          "metricFOB": "327983",
+          "metricKG": "1425908"
+        },
+        {
+          "coNcm": "23064100",
+          "year": "2024",
+          "monthNumber": "08",
+          "ncm": "Torta de sementes de nabo silvestre ou de colza, com baixo teor de ácido erúcico",
+          "metricFOB": "264594",
+          "metricKG": "834050"
+        },
+        {
+          "coNcm": "23064100",
+          "year": "2024",
+          "monthNumber": "09",
+          "ncm": "Torta de sementes de nabo silvestre ou de colza, com baixo teor de ácido erúcico",
+          "metricFOB": "145131",
+          "metricKG": "555360"
+        },
+        {
+          "coNcm": "23064100",
+          "year": "2024",
+          "monthNumber": "06",
+          "ncm": "Torta de sementes de nabo silvestre ou de colza, com baixo teor de ácido erúcico",
+          "metricFOB": "86439",
+          "metricKG": "268760"
+        },
+        {
+          "coNcm": "23064100",
+          "year": "2024",
+          "monthNumber": "10",
+          "ncm": "Torta de sementes de nabo silvestre ou de colza, com baixo teor de ácido erúcico",
+          "metricFOB": "70817",
+          "metricKG": "307900"
+        }
+      ]
+    },
+    "success": true,
+    "message": null,
+    "processo_info": null,
+    "language": "pt"
+  }
+}
